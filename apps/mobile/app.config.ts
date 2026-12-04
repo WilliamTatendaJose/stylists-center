@@ -64,23 +64,28 @@ const googleServicesFile = (() => {
  *
  * The fallback below only matters for a build that somehow reaches this file
  * with the env var unset — every real build profile already fails fast on a
- * missing EXPO_PUBLIC_API_URL a few lines up. It's a Railway
- * `*.up.railway.app` subdomain rather than a dedicated domain, which is fine
- * to start with but not permanent: if that service is ever renamed or moved
- * off Railway, both this and EXPO_PUBLIC_API_URL must change together, or
- * previously shared links stop verifying (they'd fall back to opening as
- * plain, non-tappable text, same as before Universal Links were wired up —
- * nothing crashes, it just quietly stops being a real link).
+ * missing EXPO_PUBLIC_API_URL a few lines up.
  */
 const UNIVERSAL_LINK_HOST = (() => {
   const apiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
-  if (!apiUrl) return 'api-production-2b23.up.railway.app';
+  if (!apiUrl) return 'api.stylistscenter.com';
   try {
     return new URL(apiUrl).host;
   } catch {
-    return 'api-production-2b23.up.railway.app';
+    return 'api.stylistscenter.com';
   }
 })();
+
+/**
+ * The API's Railway subdomain, which was its public domain until it moved to
+ * api.stylistscenter.com (Dec 2026). Provider-share and invite links sent
+ * before then carry this host, and the API still answers on it, so the app
+ * keeps claiming it: otherwise those links would open in the browser instead
+ * of the app. Never remove the Railway domain from the `api` service while
+ * this is here.
+ */
+const LEGACY_LINK_HOST = 'api-production-2b23.up.railway.app';
+const LINK_HOSTS = [...new Set([UNIVERSAL_LINK_HOST, LEGACY_LINK_HOST])];
 
 /**
  * app.config.ts instead of app.json: the MapLibre config plugin (§5 of the
@@ -117,7 +122,7 @@ const config: ExpoConfig = {
     // Lets a tapped https://<host>/provider-share/<id> link open this app
     // directly instead of Safari, once apple-app-site-association verifies
     // (see UNIVERSAL_LINK_HOST above and app-links.controller.ts).
-    associatedDomains: [`applinks:${UNIVERSAL_LINK_HOST}`],
+    associatedDomains: LINK_HOSTS.map((host) => `applinks:${host}`),
   },
   android: {
     package: 'zw.co.stylistscenter.app',
@@ -169,10 +174,10 @@ const config: ExpoConfig = {
       {
         action: 'VIEW',
         autoVerify: true,
-        data: [
-          { scheme: 'https', host: UNIVERSAL_LINK_HOST, pathPrefix: '/provider-share' },
-          { scheme: 'https', host: UNIVERSAL_LINK_HOST, pathPrefix: '/invite' },
-        ],
+        data: LINK_HOSTS.flatMap((host) => [
+          { scheme: 'https', host, pathPrefix: '/provider-share' },
+          { scheme: 'https', host, pathPrefix: '/invite' },
+        ]),
         category: ['BROWSABLE', 'DEFAULT'],
       },
     ],

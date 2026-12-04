@@ -41,7 +41,7 @@ store.
       `google-play-developer-notifications@system.gserviceaccount.com` the **Pub/Sub Publisher** role on it.
    2. Make up a long random value and set it in Railway as `GOOGLE_PLAY_RTDN_TOKEN`.
    3. Create a **push** subscription on the topic with this endpoint:
-      `https://api-production-2b23.up.railway.app/v1/store/google/notifications?token=<that value>`
+      `https://api.stylistscenter.com/v1/store/google/notifications?token=<that value>`
    4. In Play Console → Monetize → Monetization setup, set the topic name
       (`projects/<project>/topics/play-billing`) and press **Send test notification**.
 5. **Testers:** add the testers' Gmail addresses under Settings → **License testing**. Their purchases are
@@ -58,7 +58,7 @@ store.
    - `APPLE_IAP_KEY_ID`
    - `APPLE_IAP_PRIVATE_KEY`: the contents of the `.p8` file. Line breaks can be written as `\n`.
 4. In App Store Connect → App Information → **App Store Server Notifications**, set the production and
-   sandbox URLs to `https://api-production-2b23.up.railway.app/v1/store/apple/notifications` and choose
+   sandbox URLs to `https://api.stylistscenter.com/v1/store/apple/notifications` and choose
    **Version 2**.
 5. **Test** with a sandbox tester (Users and Access → Sandbox) on a TestFlight build.
 

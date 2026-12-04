@@ -55,6 +55,34 @@ gh secret set EXPO_TOKEN --repo WilliamTatendaJose/stylists-center
 (`gh secret set NAME` with no `--body` prompts for the value on stdin and
 never echoes it back or stores it in shell history.)
 
+## Domains
+
+DNS for `stylistscenter.com` is on Cloudflare; each record is a CNAME to the
+target Railway shows under the service's Settings → Networking → custom
+domain.
+
+| Host                       | Service | Cloudflare proxy |
+| -------------------------- | ------- | ---------------- |
+| `api.stylistscenter.com`   | `api`   | off (DNS only)   |
+| `admin.stylistscenter.com` | `admin` | off (DNS only)   |
+
+**Keep `api` DNS-only.** The API trusts exactly one proxy hop
+(`TRUST_PROXY_HOPS=1`, Railway's edge). Through Cloudflare there would be
+two, every request would appear to come from a Cloudflare IP, and the
+per-IP sign-in rate limit would throttle unrelated people together. A
+proxied record also hides the CNAME from Railway, so its certificate never
+issues.
+
+**Keep the `*.up.railway.app` domain on `api`.** App builds made before the
+move call it directly, and provider-share and invite links already sent
+carry it; `apps/mobile/app.config.ts` (`LEGACY_LINK_HOST`) still claims it.
+
+The variables that name a domain, and must change together with it:
+`ADMIN_WEB_ORIGIN` and `PAYNOW_RETURN_URL`/`PAYNOW_RESULT_URL` on `api`,
+`VITE_API_URL` on `admin` (a build variable: redeploy), and
+`EXPO_PUBLIC_API_URL` in `apps/mobile/eas.json` (takes effect from the next
+app build).
+
 ## 1. `db` — Postgres + PostGIS
 
 Railway's one-click Postgres plugin does **not** include PostGIS, which the
