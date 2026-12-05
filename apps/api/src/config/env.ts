@@ -162,6 +162,12 @@ export const envSchema = z
     /** Apple Developer → Membership → Team ID. */
     APPLE_TEAM_ID: z.string().min(1).optional(),
     /** SHA-256 fingerprint of the Android app signing cert (Play Console → App signing), colon-separated hex. */
+    /**
+     * SHA-256 signing-certificate fingerprints for assetlinks.json,
+     * comma-separated: the EAS upload key and, once the app is on Google
+     * Play, Play's app signing key (Play Console → Test and release → App
+     * integrity → App signing).
+     */
     ANDROID_SHA256_CERT_FINGERPRINT: z.string().min(1).optional(),
     /** Where /provider-share/:id redirects an iOS visitor who doesn't have the app installed. Unset until the app has an App Store listing. */
     IOS_APP_STORE_URL: z.url().optional(),

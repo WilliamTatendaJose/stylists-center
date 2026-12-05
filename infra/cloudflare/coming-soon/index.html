@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stylists Center — coming soon</title>
+    <meta
+      name="description"
+      content="Stylists Center is building an app to find and book stylists near you in Harare. Coming soon to Android and iPhone."
+    />
+    <meta property="og:title" content="Stylists Center — coming soon" />
+    <meta
+      property="og:description"
+      content="Find and book stylists near you. Coming soon to Android and iPhone."
+    />
+    <meta property="og:image" content="https://stylistscenter.com/logo.png" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #000000;
+        --text: #ffffff;
+        --body: rgba(255, 255, 255, 0.7);
+        --meta: rgba(255, 255, 255, 0.5);
+        --border: rgba(255, 255, 255, 0.18);
+        --accent: #ec3013;
+        --accent-soft: #f4877a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Archivo,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+        text-align: center;
+      }
+      .logo {
+        width: min(340px, 80vw);
+        height: auto;
+      }
+      .badge {
+        margin-top: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--accent-soft);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dot {
+          animation: none;
+        }
+      }
+      h1 {
+        margin: 20px 0 0;
+        font-weight: 800;
+        font-size: clamp(32px, 7vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        max-width: 14ch;
+      }
+      p {
+        margin: 18px 0 0;
+        max-width: 34rem;
+        color: var(--body);
+        font-size: clamp(16px, 2.4vw, 18px);
+        line-height: 1.55;
+      }
+      .platforms {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+      .platform {
+        padding: 12px 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .platform span {
+        display: block;
+        margin-top: 2px;
+        color: var(--meta);
+        font-weight: 400;
+        font-size: 12px;
+      }
+      footer {
+        padding: 24px;
+        text-align: center;
+        color: var(--meta);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img
+        class="logo"
+        src="/logo.png"
+        width="560"
+        height="260"
+        alt="Stylists Center — Style. Connect. Grow."
+      />
+      <div class="badge"><span class="dot" aria-hidden="true"></span>Coming soon</div>
+      <h1>Your next look is almost here.</h1>
+      <p>
+        We're building the Stylists Center app: find stylists near you in Harare, see their work,
+        book a time and pay, all from your phone.
+      </p>
+      <div class="platforms" aria-label="Platforms">
+        <div class="platform">Android<span>Google Play</span></div>
+        <div class="platform">iPhone<span>App Store</span></div>
+      </div>
+    </main>
+    <footer>© <span id="y">2026</span> Stylists Center</footer>
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

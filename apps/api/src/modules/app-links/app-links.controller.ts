@@ -56,15 +56,21 @@ export class AppLinksController {
   @Get('.well-known/assetlinks.json')
   @Header('Content-Type', 'application/json')
   assetLinks() {
-    const fingerprint = this.config.get('ANDROID_SHA256_CERT_FINGERPRINT', { infer: true });
-    return fingerprint
+    // Comma-separated: the EAS upload key (sideloaded and internal builds)
+    // and Google Play's app signing key (anything installed from Play, which
+    // Play re-signs). Missing either one fails verification for those installs.
+    const fingerprints = (this.config.get('ANDROID_SHA256_CERT_FINGERPRINT', { infer: true }) ?? '')
+      .split(',')
+      .map((f) => f.trim())
+      .filter(Boolean);
+    return fingerprints.length
       ? [
           {
             relation: ['delegate_permission/common.handle_all_urls'],
             target: {
               namespace: 'android_app',
               package_name: BUNDLE_ID,
-              sha256_cert_fingerprints: [fingerprint],
+              sha256_cert_fingerprints: fingerprints,
             },
           },
         ]
