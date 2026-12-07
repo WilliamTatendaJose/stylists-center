@@ -132,6 +132,87 @@
         font-weight: 400;
         font-size: 12px;
       }
+      .test {
+        margin-top: 40px;
+        width: 100%;
+        max-width: 30rem;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        text-align: left;
+      }
+      .test h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .test p {
+        margin-top: 8px;
+        font-size: 15px;
+      }
+      .test form {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .test input[type='email'] {
+        flex: 1 1 14rem;
+        min-width: 0;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #111;
+        color: var(--text);
+        font: inherit;
+        font-size: 16px;
+      }
+      .test input[type='email']:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .test button {
+        flex: 0 0 auto;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .test button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .hp {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .status {
+        margin-top: 12px;
+        min-height: 1.4em;
+        font-size: 14px;
+      }
+      .status.ok {
+        color: #7ee2a8;
+      }
+      .status.err {
+        color: var(--accent-soft);
+      }
+      .test .fine {
+        margin-top: 14px;
+        color: var(--meta);
+        font-size: 13px;
+      }
+      .test a {
+        color: var(--text);
+      }
       footer {
         padding: 24px;
         text-align: center;
@@ -159,10 +240,88 @@
         <div class="platform">Android<span>Google Play</span></div>
         <div class="platform">iPhone<span>App Store</span></div>
       </div>
+      <section class="test" id="test" aria-labelledby="test-title">
+        <h2 id="test-title">Try it early on Android</h2>
+        <p>
+          We're testing the app with a small group before launch. Leave the Google account email you
+          use on your Android phone and we'll add you.
+        </p>
+        <form id="test-form" method="post" action="/api/testers" novalidate>
+          <label class="hp" aria-hidden="true">
+            Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+          <input
+            type="email"
+            name="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="you@gmail.com"
+            aria-label="Your Google account email"
+          />
+          <button type="submit">Join the test</button>
+        </form>
+        <div class="status" id="test-status" role="status" aria-live="polite"></div>
+        <p class="fine">
+          Already got our invite?
+          <a href="https://play.google.com/apps/internaltest/4700470780629001556" rel="noopener"
+            >Open the Android test</a
+          >
+          on your phone. We only use your email to invite you to the test.
+        </p>
+      </section>
     </main>
     <footer>© <span id="y">2026</span> Stylists Center</footer>
     <script>
       document.getElementById('y').textContent = new Date().getFullYear();
+
+      const form = document.getElementById('test-form');
+      const statusEl = document.getElementById('test-status');
+      const show = (text, ok) => {
+        statusEl.textContent = text;
+        statusEl.className = 'status ' + (ok ? 'ok' : 'err');
+      };
+      const joined = new URLSearchParams(location.search).get('joined');
+      if (joined === '1')
+        show(
+          "You're on the list. Once we've added you, the Android test link below will work on your phone.",
+          true,
+        );
+      if (joined === '0') show('That didn’t work. Check the email and try again.', false);
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const email = form.email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          show('Please enter a valid email address.', false);
+          form.email.focus();
+          return;
+        }
+        const button = form.querySelector('button');
+        button.disabled = true;
+        try {
+          const res = await fetch('/api/testers', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ email, website: form.website.value }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            form.reset();
+            show(
+              "You're on the list. Once we've added you, the Android test link below will work on your phone.",
+              true,
+            );
+          } else {
+            show(data.error || 'Something went wrong. Please try again.', false);
+          }
+        } catch {
+          show('No connection. Please try again.', false);
+        } finally {
+          button.disabled = false;
+        }
+      });
     </script>
   </body>
 </html>

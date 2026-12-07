@@ -20,3 +20,30 @@ routes that already exist.
 
 When the app is in the stores, swap the two platform labels in `index.html`
 for store links (or replace this Worker with a real site).
+
+## Android test sign-ups
+
+The page's "Try it early on Android" form posts to `/api/testers`, which stores
+the email in the D1 database `stylistscenter-testers` (table in `schema.sql`).
+Protections: a hidden honeypot field, address validation, and at most 10
+sign-ups per connection per hour. IP addresses are stored only as a salted
+SHA-256 hash, for that limit.
+
+To add sign-ups to Play: download
+`https://stylistscenter.com/testers.csv?key=<EXPORT_KEY>` (one address per
+line, the format Play Console takes), then in Play Console → Testing →
+Internal testing → Testers, upload it to the email list. The file always
+holds everyone who has signed up; re-uploading people already on the list is
+harmless. Internal testing allows up to 100 testers; past that, move to a
+closed testing track.
+
+Secrets, set in the Cloudflare dashboard (Workers → this Worker → Settings →
+Variables and Secrets), never committed:
+
+- `EXPORT_KEY`: the key for the CSV link. Anyone with it can download every
+  address, so share it only with whoever manages testers. To rotate it, set a
+  new value; the old link stops working at once.
+- `IP_SALT`: random value for hashing IP addresses.
+
+The Play opt-in link in `index.html` only works for addresses already on the
+testers list.
