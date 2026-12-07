@@ -272,7 +272,7 @@ export default function Profile() {
 
         <HelpAndLegal terms="terms-clients" />
 
-        <ProfileSection label="Work on Style Center">
+        <ProfileSection label="Work on Stylists Center">
           <Card bordered style={styles.professionalCard}>
             <View style={styles.professionalTop}>
               <ProfileIconTile>

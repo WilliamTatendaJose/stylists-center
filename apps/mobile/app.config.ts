@@ -93,7 +93,7 @@ const LINK_HOSTS = [...new Set([UNIVERSAL_LINK_HOST, LEGACY_LINK_HOST])];
  * JSON file can't express.
  */
 const config: ExpoConfig = {
-  name: 'Style Center',
+  name: 'Stylists Center',
   slug: 'style-center',
   runtimeVersion: { policy: 'appVersion' },
   updates: {
@@ -233,7 +233,7 @@ const config: ExpoConfig = {
     [
       'expo-image-picker',
       {
-        photosPermission: 'Allow Style Center to choose photos for your profile and shop items.',
+        photosPermission: 'Allow Stylists Center to choose photos for your profile and shop items.',
         cameraPermission: false,
         microphonePermission: false,
       },

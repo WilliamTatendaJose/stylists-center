@@ -55,7 +55,7 @@ export function PasswordSecurity({ email }: { email: string | null }) {
             value="Google"
           />
           <Text variant="meta" color="neutral700" style={styles.note}>
-            You sign in with your Google account, so there is no Style Center password to change.
+            You sign in with your Google account, so there is no Stylists Center password to change.
             Manage your password in your Google account settings.
           </Text>
         </Card>

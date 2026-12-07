@@ -35,7 +35,7 @@ export async function registerPushToken(): Promise<void> {
   // up, and the brand-red notification light where phones have one.
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
-      name: 'Style Center',
+      name: 'Stylists Center',
       description: 'Bookings, messages, orders and payment updates',
       importance: Notifications.AndroidImportance.HIGH,
       lightColor: color.accent,

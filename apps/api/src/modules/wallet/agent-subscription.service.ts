@@ -58,7 +58,7 @@ export class AgentSubscriptionService {
     const intent = await this.gateway.createCheckout({
       reference,
       amountUsdCents,
-      description: 'Style Center agent subscription',
+      description: 'Stylists Center agent subscription',
       channel: payChannel,
       ...(paymentPhone ? { phone: paymentPhone } : {}),
     });

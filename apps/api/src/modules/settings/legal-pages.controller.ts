@@ -66,7 +66,7 @@ export class LegalPagesController {
     return page(
       'Delete your account',
       `<h1>Delete your StylistsCenter account</h1>
-<p>You can delete your account yourself in the Style Center app:</p>
+<p>You can delete your account yourself in the Stylists Center app:</p>
 <ol>
 <li>Open the app and sign in.</li>
 <li>Go to <strong>Profile</strong>.</li>

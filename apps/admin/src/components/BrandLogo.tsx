@@ -3,7 +3,7 @@ export function BrandLogo({ className = '' }: { className?: string }) {
     <>
       <img
         src="/style-center-logo-light.png"
-        alt="Style Center — Style. Connect. Grow."
+        alt="Stylists Center — Style. Connect. Grow."
         className={`dark:hidden ${className}`}
       />
       <img

@@ -110,6 +110,6 @@ export class AppLinksController {
       return;
     }
     // iOS with no store listing yet — nothing sane to redirect to.
-    res.status(200).send('Style Center — get the app to view this page.');
+    res.status(200).send('Stylists Center — get the app to view this page.');
   }
 }

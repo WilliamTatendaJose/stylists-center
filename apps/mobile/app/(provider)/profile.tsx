@@ -302,7 +302,7 @@ export default function ProviderProfile() {
   const shareProfile = () => {
     if (!data) return;
     void Share.share({
-      message: `Check out ${data.displayName} on Style Center!\n${providerShareLink(data.id)}`,
+      message: `Check out ${data.displayName} on Stylists Center!\n${providerShareLink(data.id)}`,
     });
   };
 

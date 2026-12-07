@@ -91,7 +91,7 @@ against Zimbabwe's Cyber and Data Protection Act. I'm not a lawyer.
 
 > **StylistsCenter privacy policy**
 >
-> StylistsCenter ("we") runs the Style Center app, which connects clients with stylists and beauty shops in
+> Stylists Center ("we") runs the Stylists Center app, which connects clients with stylists and beauty shops in
 > Zimbabwe. This policy explains what we collect, why, and your choices. Contact: [support email],
 > [support phone/WhatsApp], [postal address].
 >

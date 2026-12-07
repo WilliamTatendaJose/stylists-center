@@ -143,7 +143,7 @@ export default function SignIn() {
         <SecureNote />
         <View style={styles.join}>
           <Text variant="body" color="neutral700">
-            New to Style Center?
+            New to Stylists Center?
           </Text>
           <AuthLink label="Create an account" onPress={() => router.push('/(auth)/sign-up')} />
         </View>

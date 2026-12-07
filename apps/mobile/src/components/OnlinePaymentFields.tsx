@@ -98,7 +98,7 @@ export function OnlinePaymentFields({
       ) : (
         <Text variant="metaSmall" color="neutral600" style={styles.help}>
           You&apos;ll enter your card on Paynow&apos;s secure page. Card details never pass through
-          Style Center.
+          Stylists Center.
         </Text>
       )}
     </View>

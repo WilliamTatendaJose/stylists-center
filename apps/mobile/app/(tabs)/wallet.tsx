@@ -282,7 +282,7 @@ export default function WalletScreen() {
 
   const shareCode = () => {
     void Share.share({
-      message: `Join Style Center with my invite link: ${inviteShareLink(wallet.referralCode)}\nI earn SC Coins when you shop with my code.`,
+      message: `Join Stylists Center with my invite link: ${inviteShareLink(wallet.referralCode)}\nI earn SC Coins when you shop with my code.`,
     });
   };
 

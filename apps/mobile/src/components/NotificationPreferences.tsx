@@ -63,14 +63,14 @@ export function NotificationPreferences() {
         <View style={styles.copy}>
           <Text variant="bodyStrong">Notifications arriving late?</Text>
           <Text variant="meta" color="neutral700">
-            Many phones hold back notifications to save battery. In Style Center's settings, open
+            Many phones hold back notifications to save battery. In Stylists Center's settings, open
             Battery and choose Unrestricted (or turn off battery optimisation).
           </Text>
         </View>
       ) : null}
       {Platform.OS === 'android' ? (
         <Button
-          label="Open Style Center settings"
+          label="Open Stylists Center settings"
           variant="secondary"
           block
           onPress={() => {

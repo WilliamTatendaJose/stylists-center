@@ -147,7 +147,7 @@ export default function ProviderProfile() {
   const shareProfile = () => {
     if (!provider) return;
     void Share.share({
-      message: `Check out ${provider.displayName} on Style Center!\n${providerShareLink(provider.id)}`,
+      message: `Check out ${provider.displayName} on Stylists Center!\n${providerShareLink(provider.id)}`,
     });
   };
 

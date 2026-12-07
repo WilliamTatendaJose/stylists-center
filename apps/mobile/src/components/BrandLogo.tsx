@@ -17,7 +17,7 @@ export function BrandLogo({
   return (
     <Image
       source={isDark ? darkLogoSource : lightLogoSource}
-      accessibilityLabel="Style Center — Style. Connect. Grow."
+      accessibilityLabel="Stylists Center — Style. Connect. Grow."
       resizeMode="contain"
       style={[{ width, height: width / LOGO_ASPECT_RATIO }, style]}
     />

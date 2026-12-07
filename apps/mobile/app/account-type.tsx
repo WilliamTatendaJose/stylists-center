@@ -55,7 +55,8 @@ export default function AccountType() {
       }
     >
       <Text variant="body" color="neutral700" style={styles.intro}>
-        Choose how you want to use Style Center. We&apos;ll take you through the right setup next.
+        Choose how you want to use Stylists Center. We&apos;ll take you through the right setup
+        next.
       </Text>
       <View style={styles.choices}>
         <RadioCard
