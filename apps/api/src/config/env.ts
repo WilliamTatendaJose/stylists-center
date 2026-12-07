@@ -161,12 +161,11 @@ export const envSchema = z
     // server needs at boot," not because they need to be hidden.
     /** Apple Developer → Membership → Team ID. */
     APPLE_TEAM_ID: z.string().min(1).optional(),
-    /** SHA-256 fingerprint of the Android app signing cert (Play Console → App signing), colon-separated hex. */
     /**
      * SHA-256 signing-certificate fingerprints for assetlinks.json,
      * comma-separated: the EAS upload key and, once the app is on Google
-     * Play, Play's app signing key (Play Console → Test and release → App
-     * integrity → App signing).
+     * Play, Play's app signing keys (Play Console → Protected with Play → App
+     * signing). RAILWAY.md "Android signing keys" lists the current values.
      */
     ANDROID_SHA256_CERT_FINGERPRINT: z.string().min(1).optional(),
     /** Where /provider-share/:id redirects an iOS visitor who doesn't have the app installed. Unset until the app has an App Store listing. */

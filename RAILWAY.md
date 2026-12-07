@@ -446,6 +446,32 @@ Before the first auth-enabled build:
 These mobile values are public identifiers, but the Admin private key is an
 API-only secret and must never use an `EXPO_PUBLIC_` variable.
 
+## Android signing keys
+
+Fingerprints are public: they identify a key, they don't grant its use.
+Play Console → Protected with Play → App signing → Download certificates
+gives the three Play certificates below (read with
+`openssl x509 -inform DER -in <file> -noout -fingerprint -sha256`).
+
+| Key                                               | File in Play's zip          | SHA-1                                                         | SHA-256                                                                                           |
+| ------------------------------------------------- | --------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Play, original (RSA), "Previous app signing keys" | `deployment_cert.der`       | `94:E6:EA:A6:65:CD:5B:08:47:E7:96:A7:70:6F:2E:4B:8C:29:D1:F4` | `F7:9A:AD:39:5E:EB:73:62:5F:1E:02:94:B4:38:63:B8:AF:98:56:DB:FB:89:1E:F4:85:DD:88:28:E6:F0:AF:8A` |
+| Play, current, classical half (RSA)               | `hybrid_classical_cert.der` | `63:71:63:03:3E:A6:EA:66:78:9E:07:9A:BD:6E:D0:A1:8A:04:8C:B7` | `A0:78:80:87:43:72:C7:20:3F:73:8C:2C:DA:3E:75:B3:8E:03:CD:17:7B:D5:19:9F:6E:F4:70:79:05:08:C0:24` |
+| Play, current, post-quantum half (ML-DSA)         | `hybrid_pqc_cert.der`       | `F3:0B:ED:AC:E1:46:E5:4D:B4:C1:8F:E9:60:06:AE:A6:2E:26:27:FE` | `3E:56:6C:49:27:8B:A1:3E:ED:F8:97:ED:6D:C1:F3:5A:56:DA:45:D2:EF:AE:DE:22:84:6F:30:32:94:57:96:1C` |
+| EAS upload key (EAS-built APKs)                   | —                           | `E9:BB:D4:96:0D:DF:2A:1D:DE:F6:E1:A7:B5:45:4E:30:71:D1:A4:02` | `0D:0F:1F:D7:A6:E0:5A:5D:92:D6:73:24:03:0A:C0:E9:DB:89:4C:0A:51:46:3D:82:45:50:52:CB:E5:31:DF:9F` |
+
+Both RSA keys were created at the same moment, which suggests Play signs
+with the original key plus a rotation to the current one (inferred, not
+confirmed by Google's docs), so a
+device can report either RSA key depending on its Android version. Register
+both RSA keys and the EAS key:
+
+- **Firebase** (Google sign-in): their SHA-1s on the Android app
+  `zw.co.stylistscenter.app`, then commit the fresh `google-services.json`.
+- **api** `ANDROID_SHA256_CERT_FINGERPRINT` (app links), comma-separated:
+  `F7:9A:…:AF:8A,A0:78:…:C0:24,0D:0F:…:DF:9F` in full. The post-quantum
+  certificate is harmless to add but nothing checks it yet.
+
 ## Android push notifications (FCM)
 
 The API sends notifications through Expo's push service (`PushService`), and
