@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "742235961910-6q8hbiq2d2u3tbakh42fds9itues1td5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "zw.co.stylistscenter.app",
+            "certificate_hash": "94e6eaa665cd5b0847e796a7706f2e4b8c29d1f4"
+          }
+        },
+        {
           "client_id": "742235961910-e4j7g3307h2fakam2s3al55re2e1r5ce.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -35,6 +43,14 @@
           "android_info": {
             "package_name": "zw.co.stylistscenter.app",
             "certificate_hash": "ba33cfc0e51ca93654d61ba9f2abf92518ca72e0"
+          }
+        },
+        {
+          "client_id": "742235961910-jq606vmib5m06ipqavlc6fqlh2cevmrg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "zw.co.stylistscenter.app",
+            "certificate_hash": "637163033ea6ea66789e079abd6ed0a18a048cb7"
           }
         },
         {
