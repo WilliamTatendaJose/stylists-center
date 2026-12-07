@@ -452,9 +452,9 @@ describe('fee billing', () => {
       adminFees = new AdminFeesService(prisma, ledger, standing, fees);
     });
 
-    async function owing(label: string, cents: number) {
+    async function owing(label: string, cents: number, when = '2026-10-10') {
       const provider = await makeProvider(label);
-      await entry(provider.id, 'booking_fee', cents, '2026-10-10');
+      await entry(provider.id, 'booking_fee', cents, when);
       return provider;
     }
 
@@ -654,9 +654,15 @@ describe('fee billing', () => {
     });
 
     it('lists balances worst first, filters, and exports a CSV', async () => {
-      const a = await owing('List Alpha', 400);
-      const b = await owing('List Beta', 900);
-      await statements.generateMissing(at('2026-11-10'));
+      // The listing judges standing by the real clock, so date the fees last
+      // month: due on the 5th of this month, never 30 days past it yet.
+      const today = new Date();
+      const lastMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 10))
+        .toISOString()
+        .slice(0, 10);
+      const a = await owing('List Alpha', 400, lastMonth);
+      const b = await owing('List Beta', 900, lastMonth);
+      await statements.generateMissing(today);
       const page = await adminFees.list({ q: 'List ', page: { limit: 10, offset: 0 } });
       expect(page.items.map((r) => r.displayName)).toEqual(['List Beta', 'List Alpha']);
       expect(page.items[0]).toMatchObject({ providerId: b.id, balanceUsdCents: 900 });
@@ -665,7 +671,7 @@ describe('fee billing', () => {
         filter: 'restricted',
         page: { limit: 10, offset: 0 },
       });
-      // Dated October: due 5 Nov, not yet 30 days past, so none of them is restricted.
+      // Not yet 30 days past the due date, so none of them is restricted.
       expect(restricted.items).toHaveLength(0);
       expect((await adminFees.csv()).split('\r\n')[0]).toContain('Balance (USD)');
       expect((await adminFees.detail(a.id)).entries).toHaveLength(1);
