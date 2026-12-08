@@ -325,14 +325,21 @@ production while `OSRM_BASE_URL` still points at it.
 - Empty service named `osrm`, deployed from `infra/docker/osrm` with
   `railway up` (like `redis`): the Dockerfile downloads OpenStreetMap's
   Zimbabwe extract from Geofabrik and prepares it at build time, so there's
-  no volume. Build takes a few minutes and peaks around 150 MB of memory.
+  no volume. Build takes a few minutes and peaks around 1.6 GB of memory (Railway's builder, not the running service).
 - No public domain. It listens on `[::]:5000` on the private network.
 - On `api`: `OSRM_BASE_URL=http://${{osrm.RAILWAY_PRIVATE_DOMAIN}}:5000`
 
 If it's down, routes fall back to a straight line with an estimated time,
 so the app keeps working.
 
-**Refreshing the map** (new roads), every few months:
+**Map refresh is automatic.** `.github/workflows/osrm-map-refresh.yml` runs
+at 01:17 UTC on the 3rd of each month (and from the Actions tab on demand).
+It rebuilds `osrm` from that day's Geofabrik extract. Before anything is
+deployed, the build starts the server and asks for a real route across
+Harare (`infra/docker/osrm/check-route.sh`). If that fails, the build fails,
+the workflow fails (GitHub emails you), and the current server keeps running.
+
+To refresh by hand instead:
 
 ```bash
 cd infra/docker/osrm

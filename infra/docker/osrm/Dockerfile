@@ -5,15 +5,21 @@
 #
 # The map is OpenStreetMap's Zimbabwe extract from Geofabrik, prepared at
 # build time, so the image starts serving in seconds and needs no volume.
-# Redeploy now and then to pick up newer roads (see RAILWAY.md, "osrm").
+# Rebuilt monthly by .github/workflows/osrm-map-refresh.yml (see RAILWAY.md, "osrm").
 FROM ghcr.io/project-osrm/osrm-backend:v26.7.0-debian AS build
 ARG OSM_EXTRACT_URL=https://download.geofabrik.de/africa/zimbabwe-latest.osm.pbf
+# The monthly refresh workflow (.github/workflows/osrm-map-refresh.yml) writes
+# today's date here, so the build cache can never hand back an older map.
+ARG MAP_REFRESHED=manual
+RUN echo "Map refresh: ${MAP_REFRESHED}"
 ADD ${OSM_EXTRACT_URL} /data/zimbabwe.osm.pbf
 # Multi-Level Dijkstra: quick to prepare and small in memory for one country.
 RUN osrm-extract -p /opt/car.lua /data/zimbabwe.osm.pbf \
  && osrm-partition /data/zimbabwe.osrm \
  && osrm-customize /data/zimbabwe.osrm \
  && rm /data/zimbabwe.osm.pbf
+COPY check-route.sh /usr/local/bin/check-route.sh
+RUN check-route.sh
 
 FROM ghcr.io/project-osrm/osrm-backend:v26.7.0-debian
 COPY --from=build /data /data
