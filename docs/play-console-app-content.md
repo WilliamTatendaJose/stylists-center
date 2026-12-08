@@ -35,9 +35,9 @@ in the console, so they're ordinary accounts.
 Add under "Any other information":
 
 > The app serves Zimbabwe; content is around Harare. Location permission is used only while the app is
-> open, to show nearby stylists. Payments for bookings and shop orders go through a local payment
-> processor and are for real-world services and goods. The only digital purchase, the agent
-> subscription, uses Google Play Billing.
+> open, to show nearby stylists. Clients pay stylists and shops directly for real-world services and
+> goods; the app doesn't take those payments. Stylists pay their platform fees through a local payment
+> processor. The only digital purchase, the agent subscription, uses Google Play Billing.
 
 Before submitting, give each account sample data: the stylist needs services and a location near
 Harare, and at least one shop needs a product. The agent account doesn't need an active subscription;
@@ -123,8 +123,9 @@ Notes:
 
 _Check: this one is a judgment call._ The app is a booking marketplace, but it has two money features:
 
-- Clients pay for bookings and shop orders through a licensed processor (Paynow/Pesepay), and the money is
-  held until the service is done.
+- Clients pay stylists and shops directly (cash, or the stylist's own mobile money number). The app
+  doesn't handle that money. Stylists pay their platform fees to Stylists Center through a licensed
+  processor (Paynow/Pesepay).
 - Stylists, shops and agents have an earnings balance they can cash out to mobile money. There's no top-up
   and no sending money to other users.
 
@@ -152,9 +153,9 @@ could call it a false declaration.
 
 **App name** (30 max): `Stylists Center`
 
-**Short description** (80 max, 80 used):
+**Short description** (80 max, 79 used):
 
-> Book stylists, barbers and beauty shops near you in Zimbabwe. Pay safely in-app.
+> Book stylists, barbers and beauty shops near you in Zimbabwe. Chat, book, shop.
 
 **Full description** (4,000 max):
 
@@ -166,7 +167,7 @@ could call it a false declaration.
 > • Book a service at your stylist's place or at home, and follow the trip live on the map
 > • Chat with your stylist before and after a booking
 > • Shop hair, beauty and grooming products from local shops, with delivery or collection
-> • Pay with EcoCash, OneMoney, InnBucks, O'mari or card. Your money is held until the service is done
+> • Pay your stylist or shop directly, in cash or by mobile money
 > • Leave reviews and report anything that isn't right
 >
 > **For stylists and shops**
@@ -180,7 +181,8 @@ could call it a false declaration.
 >
 > Style. Connect. Grow.
 
-_Check_ the payment methods line against what your live processor actually offers.
+Bookings and shop orders are paid directly to the stylist or shop, so the listing doesn't promise in-app
+payment protection.
 
 **Graphics** (you'll need to make these):
 
