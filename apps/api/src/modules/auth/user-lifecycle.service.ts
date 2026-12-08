@@ -26,6 +26,8 @@ export class UserLifecycleService {
           include: {
             services: { select: { imageUrls: true } },
             products: { select: { imageUrls: true } },
+            vendor: { select: { id: true, premisesPhotoUrls: true } },
+            city: { select: { name: true, centroidLat: true, centroidLng: true } },
           },
         },
       },
@@ -44,6 +46,7 @@ export class UserLifecycleService {
       ...(provider?.portfolioImageUrls ?? []),
       ...(provider?.services.flatMap((service) => service.imageUrls) ?? []),
       ...(provider?.products.flatMap((product) => product.imageUrls) ?? []),
+      ...(provider?.vendor?.premisesPhotoUrls ?? []),
     ];
 
     await this.prisma.$transaction(async (tx) => {
@@ -68,9 +71,44 @@ export class UserLifecycleService {
             verified: false,
             profileImageUrl: null,
             portfolioImageUrls: [],
+            paymentPhone: null,
+            // The columns can't be null (and feed the generated PostGIS point),
+            // so the pin moves to the city centre: no trace of where they work
+            // or live, while the row stays valid for old bookings and orders.
+            areaName: provider.city.name,
+            latitude: provider.city.centroidLat,
+            longitude: provider.city.centroidLng,
           },
         });
+        if (provider.vendor) {
+          await tx.vendorApplication.update({
+            where: { id: provider.vendor.id },
+            data: {
+              businessName: 'Deleted shop',
+              registrationNumber: null,
+              shopAddress: 'Removed',
+              shopLat: null,
+              shopLng: null,
+              premisesPhotoUrls: [],
+              contactName: 'Removed',
+              contactPhone: '',
+              collectionAddress: null,
+              collectionHours: null,
+            },
+          });
+        }
+        // The shop's collection point, copied onto each order it sold.
+        await tx.order.updateMany({
+          where: { providerId: provider.id },
+          data: { pickupAddress: null, pickupLat: null, pickupLng: null, pickupNote: null },
+        });
       }
+      // Where they had things delivered. Open orders block deletion, so these
+      // are all finished; the shop keeps the order, not the address.
+      await tx.order.updateMany({
+        where: { buyerId: userId },
+        data: { deliveryAddress: null, deliveryLat: null, deliveryLng: null },
+      });
       await tx.user.update({
         where: { id: userId },
         data: {
