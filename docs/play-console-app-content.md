@@ -1,0 +1,190 @@
+# Play Console: App content and listing answers
+
+Drafts for each task on the Play Console dashboard, written 8 Dec 2026 from what the app's code does.
+Things only you can supply are in **[brackets]**. Notes marked _Check_ are my reading, not Google's ruling.
+
+Public pages the forms ask for (served by the API, outside `/v1`):
+
+- Privacy policy: `https://api.stylistscenter.com/legal/privacy`
+- Account deletion: `https://api.stylistscenter.com/delete-account`
+
+_Check before submitting:_ open the privacy page in a browser. Its text comes from the console's
+**Terms and privacy** page. If it still says "…will be published here before launch", paste in the draft
+policy from `docs/store-readiness.md` first. Play rejects placeholder policies.
+
+---
+
+## 1. Set privacy policy
+
+**Privacy policy URL:** `https://api.stylistscenter.com/legal/privacy`
+
+## 2. Sign-in details (App access)
+
+Choose **All or some functionality is restricted**, then add one set of instructions per account.
+
+Reviewers can't receive SMS or use your Google account, so give them **email + password** accounts. The
+app supports email sign-up (Sign up → email). Create the accounts on a phone with the store build, not
+in the console, so they're ordinary accounts.
+
+| Name            | Username    | Password       | Instructions                                                                                                                                     |
+| --------------- | ----------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Client account  | **[email]** | **[password]** | Open the app, tap Sign in, choose email, enter these details. Browse stylists near Harare, open a stylist, book a service, and use the Shop tab. |
+| Stylist account | **[email]** | **[password]** | Same sign-in. This account is a verified stylist with services and a portfolio, so the stylist dashboard, bookings and chat can be reviewed.     |
+| Agent account   | **[email]** | **[password]** | Same sign-in. Profile → Agent shows the agent subscription, sold through Google Play Billing (product agent_fee).                                |
+
+Add under "Any other information":
+
+> The app serves Zimbabwe; content is around Harare. Location permission is used only while the app is
+> open, to show nearby stylists. Payments for bookings and shop orders go through a local payment
+> processor and are for real-world services and goods. The only digital purchase, the agent
+> subscription, uses Google Play Billing.
+
+Before submitting, give each account sample data: the stylist needs services and a location near
+Harare, and at least one shop needs a product. The agent account doesn't need an active subscription;
+the reviewer can see the purchase screen.
+
+## 3. Ads
+
+**No, my app does not contain ads.** (No ad SDK is in the app.)
+
+## 4. Content rating
+
+Category: **All other app types**. Email: **[support email]**.
+
+| Question (paraphrased)                      | Answer  | Why                                                                                                 |
+| ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------- |
+| Violence, blood, fear                       | No      |                                                                                                     |
+| Sexual content or nudity                    | No      | _Check:_ make sure portfolio photos are moderated (Reviews/Reports queue)                           |
+| Profanity or crude humour                   | No      |                                                                                                     |
+| Drugs, alcohol, tobacco                     | No      |                                                                                                     |
+| Gambling or simulated gambling              | No      | Agent coins are rewards, not prizes from chance                                                     |
+| Users can interact or exchange content      | **Yes** | In-app chat with attachments, and public reviews                                                    |
+| Shares the user's location with other users | **Yes** | During a booked trip, whoever is travelling (client or stylist) shares live location with the other |
+| Allows purchases of digital goods           | **Yes** | The agent subscription                                                                              |
+| Unrestricted internet access (a browser)    | No      | The app opens only payment and legal pages                                                          |
+
+Expected result: roughly Everyone / PEGI 3 with "Users interact", "Shares location", "In-app purchases".
+
+## 5. Target audience and content
+
+- Target age groups: **18 and over** only.
+- "Could the app unintentionally appeal to children?" **No.**
+- Reason, if asked: a booking marketplace with real-money payments, for adults.
+
+Choosing only 18+ keeps the app out of the Families policy.
+
+## 6. Data safety
+
+**Overview answers**
+
+- Does your app collect or share any of the required user data types? **Yes**
+- Is all user data encrypted in transit? **Yes** (HTTPS only)
+- Which account creation methods? **Username and password** and **OAuth (Google)**
+- Can users request deletion? **Yes**, delete account URL: `https://api.stylistscenter.com/delete-account`
+  (also in the app: Profile → Delete account)
+
+**Data types.** "Shared" is **No** throughout. Play doesn't count as sharing what goes to the stylist or
+shop a person books, since the person chooses that. It also doesn't count service providers that process
+data for you (payment processor, Firebase, Sentry, hosting).
+
+| Play category            | Data type                    | Collected | Required or optional | Purposes                                                             |
+| ------------------------ | ---------------------------- | --------- | -------------------- | -------------------------------------------------------------------- |
+| Location                 | Approximate location         | Yes       | Optional             | App functionality                                                    |
+| Location                 | Precise location             | Yes       | Optional             | App functionality                                                    |
+| Personal info            | Name                         | Yes       | Required             | App functionality, Account management                                |
+| Personal info            | Email address                | Yes       | Required             | Account management, Developer communications                         |
+| Personal info            | User IDs                     | Yes       | Required             | Account management                                                   |
+| Personal info            | Address                      | Yes       | Optional             | App functionality (shop delivery address)                            |
+| Personal info            | Phone number                 | Yes       | Required             | App functionality, Account management                                |
+| Financial info           | Purchase history             | Yes       | Required             | App functionality                                                    |
+| Financial info           | Other financial info         | Yes       | Optional             | App functionality (mobile money number for payments and cash-outs)   |
+| Messages                 | Other in-app messages        | Yes       | Optional             | App functionality                                                    |
+| Photos and videos        | Photos                       | Yes       | Optional             | App functionality, Fraud prevention (ID and selfie for verification) |
+| Files and docs           | Files and docs               | Yes       | Optional             | App functionality (chat attachments)                                 |
+| App activity             | Other user-generated content | Yes       | Optional             | App functionality (reviews, reports)                                 |
+| App info and performance | Crash logs                   | Yes       | Required             | Analytics                                                            |
+| App info and performance | Diagnostics                  | Yes       | Required             | Analytics                                                            |
+| Device or other IDs      | Device or other IDs          | Yes       | Optional             | App functionality (push notification token)                          |
+
+Notes:
+
+- **Card details are not collected by the app.** Card payments happen on the processor's own page in a
+  browser tab, so don't declare "Credit or debit card number".
+- **Crash logs and diagnostics:** these come from Sentry, which is on only in builds made with a Sentry
+  DSN. Sentry replays mask all text and images, and it is set not to send personal data. _Check:_ if
+  production builds have no DSN, you can drop these two rows. Declaring them anyway is the safe side.
+- "Processed ephemerally": answer **No** for all; the data is stored.
+
+## 7. Government apps
+
+**No.** The app isn't developed by or for a government.
+
+## 8. Financial features
+
+_Check: this one is a judgment call._ The app is a booking marketplace, but it has two money features:
+
+- Clients pay for bookings and shop orders through a licensed processor (Paynow/Pesepay), and the money is
+  held until the service is done.
+- Stylists, shops and agents have an earnings balance they can cash out to mobile money. There's no top-up
+  and no sending money to other users.
+
+Recommendation: declare **Mobile payments and digital wallets → Digital wallet** (the closest match to an
+earnings balance with cash-out). Leave loans, banking, trading and crypto unticked. If Play then asks for
+a licence, say that payments are processed by the licensed processor and the app only records balances.
+Choosing "My app doesn't provide any financial features" is simpler, but a reviewer who sees cash-out
+could call it a false declaration.
+
+## 9. Health
+
+**None.** No health features: beauty and hair services aren't health apps under Play's definition.
+
+## 10. App category and contact details
+
+- App or game: **App**
+- Category: **Lifestyle** (_alternative: Beauty_. Beauty fits the services, Lifestyle fits the marketplace;
+  pick one, you can change it later.)
+- Tags: Beauty, Hair, Booking
+- Email: **[support email]** (shown publicly; use a support address, not a personal one)
+- Phone: **[support phone]** (optional)
+- Website: `https://stylistscenter.com` (optional)
+
+## 11. Store listing
+
+**App name** (30 max): `Stylists Center`
+
+**Short description** (80 max, 80 used):
+
+> Book stylists, barbers and beauty shops near you in Zimbabwe. Pay safely in-app.
+
+**Full description** (4,000 max):
+
+> Stylists Center connects you with stylists, barbers, braiders, nail techs and beauty shops near you
+> in Zimbabwe.
+>
+> **For clients**
+> • Find stylists and shops near you on the map, with prices, photos and reviews
+> • Book a service at your stylist's place or at home, and follow the trip live on the map
+> • Chat with your stylist before and after a booking
+> • Shop hair, beauty and grooming products from local shops, with delivery or collection
+> • Pay with EcoCash, OneMoney, InnBucks, O'mari or card. Your money is held until the service is done
+> • Leave reviews and report anything that isn't right
+>
+> **For stylists and shops**
+> • Get a profile with your services, prices, portfolio and working hours
+> • Receive bookings and orders, and chat with clients
+> • Get verified to build trust
+> • Track your earnings and cash out to mobile money
+>
+> **Agents**
+> Agents earn rewards for bringing stylists and clients to Stylists Center.
+>
+> Style. Connect. Grow.
+
+_Check_ the payment methods line against what your live processor actually offers.
+
+**Graphics** (you'll need to make these):
+
+- App icon: 512 × 512 PNG (from `apps/mobile/assets/icon.png`, resized)
+- Feature graphic: 1024 × 500 PNG or JPG
+- Phone screenshots: 2–8, between 320 and 3,840 px on each side. Suggested set: map of nearby stylists,
+  a stylist profile, booking, chat, shop, wallet.
