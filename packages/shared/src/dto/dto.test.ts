@@ -148,6 +148,7 @@ describe('auth schemas', () => {
         profileComplete: true,
         bookingRemindersEnabled: true,
         pickupRemindersEnabled: true,
+        ageConfirmed: false,
       }).success,
     ).toBe(true);
   });
