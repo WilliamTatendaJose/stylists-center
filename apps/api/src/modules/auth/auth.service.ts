@@ -340,7 +340,17 @@ export class AuthService {
       profileComplete: isProfileComplete(user.displayName, user.email ?? user.phone ?? ''),
       bookingRemindersEnabled: user.bookingRemindersEnabled,
       pickupRemindersEnabled: user.pickupRemindersEnabled,
+      ageConfirmed: user.ageConfirmedAt !== null,
     };
+  }
+
+  /** Records that the person says they are 18 or older. The first answer's time is kept. */
+  async confirmAge(userId: string): Promise<Me> {
+    await this.prisma.user.updateMany({
+      where: { id: userId, ageConfirmedAt: null },
+      data: { ageConfirmedAt: new Date() },
+    });
+    return this.me(userId);
   }
 
   async updateNotificationPreferences(

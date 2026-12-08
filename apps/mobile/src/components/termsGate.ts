@@ -17,3 +17,22 @@ const EXEMPT_SEGMENTS: readonly string[] = ['(auth)', 'legal'];
 export function isTermsGateExempt(firstSegment: string | undefined): boolean {
   return firstSegment !== undefined && EXEMPT_SEGMENTS.includes(firstSegment);
 }
+
+/**
+ * Whether the agreement sheet shows. The age question can't be postponed:
+ * "Later" hides the sheet only when documents are all that's left.
+ * `ageConfirmed` is undefined before /me loads or from an older server, and
+ * then nothing is asked about age.
+ */
+export function shouldShowTermsGate(state: {
+  signedIn: boolean;
+  pendingCount: number;
+  ageConfirmed: boolean | undefined;
+  postponed: boolean;
+  exempt: boolean;
+}): boolean {
+  const needsAge = state.ageConfirmed === false;
+  if (!state.signedIn || state.exempt) return false;
+  if (needsAge) return true;
+  return state.pendingCount > 0 && !state.postponed;
+}

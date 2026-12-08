@@ -55,6 +55,8 @@ export const meSchema = z.object({
   profileComplete: z.boolean(),
   bookingRemindersEnabled: z.boolean(),
   pickupRemindersEnabled: z.boolean(),
+  /** True once the person has confirmed they are 18 or older. */
+  ageConfirmed: z.boolean(),
 });
 export type Me = z.infer<typeof meSchema>;
 

@@ -68,6 +68,16 @@ export class MeController {
     return this.auth.deleteOwnAccount(user.id);
   }
 
+  /**
+   * "I'm 18 or older", from the agreement sheet. Recorded only: requests from
+   * people who haven't answered are not refused, so older builds keep working.
+   */
+  @UseGuards(JwtAuthGuard)
+  @Post('age-confirmation')
+  confirmAge(@CurrentUser() user: { id: string }) {
+    return this.auth.confirmAge(user.id);
+  }
+
   @UseGuards(JwtAuthGuard)
   @Post('account-type')
   selectAccountType(@CurrentUser() user: { id: string }, @Body() dto: SelectAccountTypeDto) {

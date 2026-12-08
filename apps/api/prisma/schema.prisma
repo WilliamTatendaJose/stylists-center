@@ -170,6 +170,8 @@ model User {
   tokenVersion               Int                @default(0)
   bookingRemindersEnabled    Boolean            @default(true)
   pickupRemindersEnabled     Boolean            @default(true)
+  /// When the person confirmed they are 18 or older (asked once, in the app's agreement sheet).
+  ageConfirmedAt             DateTime?
   /// Set by the admin console when access is suspended. Firebase is disabled
   /// at the same time, while this database flag invalidates app JWTs immediately.
   disabledAt                 DateTime?

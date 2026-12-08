@@ -351,6 +351,23 @@ describe('AuthService Firebase exchange', () => {
     });
   });
 
+  it('records the 18+ confirmation once and reports it on /me', async () => {
+    await auth.exchangeFirebaseToken('firebase-id-token');
+    const userId = (
+      await prisma.user.findUniqueOrThrow({ where: { firebaseUid: verifiedIdentity.uid } })
+    ).id;
+    expect((await auth.me(userId)).ageConfirmed).toBe(false);
+
+    await expect(auth.confirmAge(userId)).resolves.toMatchObject({ ageConfirmed: true });
+    const first = (await prisma.user.findUniqueOrThrow({ where: { id: userId } })).ageConfirmedAt;
+    expect(first).not.toBeNull();
+
+    // Answering again keeps the time of the first answer.
+    await auth.confirmAge(userId);
+    const again = (await prisma.user.findUniqueOrThrow({ where: { id: userId } })).ageConfirmedAt;
+    expect(again).toEqual(first);
+  });
+
   describe('deleting your own account', () => {
     it('removes personal data and the sign-in, and keeps an anonymised row', async () => {
       await auth.exchangeFirebaseToken('firebase-id-token');

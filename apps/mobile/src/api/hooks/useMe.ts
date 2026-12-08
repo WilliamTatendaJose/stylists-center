@@ -32,6 +32,15 @@ export function useMe() {
   });
 }
 
+/** `POST /v1/me/age-confirmation`: the "I'm 18 or older" answer from the agreement sheet. */
+export function useConfirmAge() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiFetch<Me>('/v1/me/age-confirmation', { method: 'POST' }),
+    onSuccess: (me) => queryClient.setQueryData(ME_QUERY_KEY, me),
+  });
+}
+
 export function useUpdateNotificationPreferences() {
   const queryClient = useQueryClient();
   return useMutation({
