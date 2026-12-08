@@ -47,6 +47,16 @@ store.
 5. **Testers:** add the testers' Gmail addresses under Settings → **License testing**. Their purchases are
    free test purchases that renew every few minutes.
 
+### What exists now (8 Dec 2026)
+
+- Subscription `agent_monthly` in Play Console.
+- Service account `play-billing@style-center-5162a.iam.gserviceaccount.com`, no Cloud roles; its key is
+  `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` on `api`. It needs the Play Console invite in step 3.2.
+- Pub/Sub topic `projects/style-center-5162a/topics/play-billing` (Play may publish), and push subscription
+  `play-billing-push` to the notifications URL, with its token in `GOOGLE_PLAY_RTDN_TOKEN`. A test message
+  reached the API and got 204. To rotate the token, set a new value in Railway and update the subscription's
+  push endpoint (`gcloud pubsub subscriptions modify-push-config play-billing-push --push-endpoint=...`).
+
 ## App Store (when you launch on iPhone)
 
 1. In App Store Connect → your app → **Subscriptions**, create a subscription group and a subscription with
