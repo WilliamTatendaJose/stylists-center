@@ -22,6 +22,7 @@ import {
   UsersRound,
   Wallet,
   X,
+  BadgeCheck,
 } from 'lucide-react';
 import { useAuthStore } from '../state/authStore';
 import { canOpen, ROLE_LABELS } from '../roles';
@@ -42,6 +43,7 @@ const NAV_ITEMS = [
   { to: '/fees', label: 'Fee balances', icon: CreditCard },
   { to: '/payments', label: 'Payments', icon: Wallet },
   { to: '/cash-outs', label: 'Cash-outs', icon: HandCoins },
+  { to: '/agents', label: 'Agents', icon: BadgeCheck },
   { to: '/catalog', label: 'Catalog', icon: MapPinned },
   { to: '/settings', label: 'Settings', icon: SlidersHorizontal },
   { to: '/content', label: 'Terms and privacy', icon: FileText },

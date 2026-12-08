@@ -18,6 +18,7 @@ import { AdminVendorsController } from '../admin-vendors/admin-vendors.controlle
 import { AdminWalletController } from '../admin-wallet/admin-wallet.controller';
 import { AdminExportsController } from '../admin-exports/admin-exports.controller';
 import { AdminFeesController } from '../fees/admin-fees.controller';
+import { AdminAgentsController } from '../admin-agents/admin-agents.controller';
 
 const CONTROLLERS = [
   AdminAuditController,
@@ -36,6 +37,7 @@ const CONTROLLERS = [
   AdminWalletController,
   AdminExportsController,
   AdminFeesController,
+  AdminAgentsController,
 ];
 
 /** Every admin route that deliberately has no role restriction. Adding one is a decision: say so here. */
@@ -152,5 +154,31 @@ describe('admin role matrix', () => {
     ]) {
       expect([can('support', key), can('finance', key)]).toEqual([true, false]);
     }
+  });
+
+  it('agents: both desks see them; each changes only its own part; only owners give cover away', () => {
+    for (const key of [
+      'GET admin/agents',
+      'GET admin/agents/:agentId',
+      'GET admin/store-subscriptions',
+    ]) {
+      expect([can('finance', key), can('support', key)]).toEqual([true, true]);
+    }
+    for (const key of [
+      'POST admin/agents/:agentId/status',
+      'POST admin/agents/:agentId/verification',
+    ]) {
+      expect([can('support', key), can('finance', key)]).toEqual([true, false]);
+    }
+    expect([
+      can('finance', 'POST admin/agents/:agentId/payments'),
+      can('support', 'POST admin/agents/:agentId/payments'),
+    ]).toEqual([true, false]);
+    const grant = 'POST admin/agents/:agentId/grants';
+    expect([can('owner', grant), can('finance', grant), can('support', grant)]).toEqual([
+      true,
+      false,
+      false,
+    ]);
   });
 });

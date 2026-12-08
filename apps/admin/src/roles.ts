@@ -13,8 +13,9 @@ export const ROLE_LABELS: Record<AdminRoleName, string> = {
 
 export const ROLE_DESCRIPTIONS: Record<AdminRoleName, string> = {
   owner: 'Everything, including staff accounts and the audit log',
-  finance: 'Payments, payouts, cash-outs and fee balances',
-  support: 'Reports, bans, reviews, users, verifications, vendors, providers and catalog',
+  finance: 'Payments, payouts, cash-outs, fee balances and agent payments',
+  support:
+    'Reports, bans, reviews, users, verifications, vendors, providers, agent suspensions and catalog',
 };
 
 /** Pages each non-owner role can open. Owners can open every page. */
@@ -26,6 +27,7 @@ const PAGES: Record<Exclude<AdminRoleName, 'owner'>, string[]> = {
     '/fees',
     '/payments',
     '/cash-outs',
+    '/agents',
     // Read-only for finance and support; only owners can change them.
     '/settings',
     '/content',
@@ -41,6 +43,7 @@ const PAGES: Record<Exclude<AdminRoleName, 'owner'>, string[]> = {
     '/users',
     '/verifications',
     '/vendors',
+    '/agents',
     '/catalog',
     '/settings',
     '/content',

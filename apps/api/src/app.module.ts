@@ -34,6 +34,7 @@ import { AdminOverviewModule } from './modules/admin-overview/admin-overview.mod
 import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
 import { AdminPaymentsModule } from './modules/admin-payments/admin-payments.module';
 import { AdminWalletModule } from './modules/admin-wallet/admin-wallet.module';
+import { AdminAgentsModule } from './modules/admin-agents/admin-agents.module';
 import { AdminStaffModule } from './modules/admin-staff/admin-staff.module';
 import { AdminCatalogModule } from './modules/admin-catalog/admin-catalog.module';
 import { AdminLookupModule } from './modules/admin-lookup/admin-lookup.module';
@@ -94,6 +95,7 @@ import { ClientErrorsModule } from './modules/client-errors/client-errors.module
     AdminAuditModule,
     AdminPaymentsModule,
     AdminWalletModule,
+    AdminAgentsModule,
     AdminStaffModule,
     AdminCatalogModule,
     AdminLookupModule,

@@ -29,6 +29,9 @@ const PaymentsPage = lazy(() =>
 const CashOutsPage = lazy(() =>
   import('./routes/CashOutsPage').then((m) => ({ default: m.CashOutsPage })),
 );
+const AgentsPage = lazy(() =>
+  import('./routes/AgentsPage').then((m) => ({ default: m.AgentsPage })),
+);
 const AuditLogPage = lazy(() =>
   import('./routes/AuditLogPage').then((m) => ({ default: m.AuditLogPage })),
 );
@@ -118,6 +121,7 @@ export function App() {
           <Route path="fees" element={<FeeBalancesPage />} />
           <Route path="payments" element={<PaymentsPage />} />
           <Route path="cash-outs" element={<CashOutsPage />} />
+          <Route path="agents" element={<AgentsPage />} />
           <Route path="lookup" element={<LookupPage />} />
           <Route path="lookup/bookings/:id" element={<BookingDetailPage />} />
           <Route path="lookup/orders/:id" element={<OrderDetailPage />} />

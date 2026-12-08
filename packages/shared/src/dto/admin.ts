@@ -419,8 +419,112 @@ export const adminAgentRowSchema = z.object({
   subscriptionActive: z.boolean(),
   /** Agent earnings held, whether or not they can be cashed out right now. */
   agentCoins: z.number().int(),
+  /** The latest Google Play / App Store subscription's state, if they ever bought one there. */
+  storeStatus: z.string().nullable(),
 });
 export type AdminAgentRowDto = z.infer<typeof adminAgentRowSchema>;
+
+/** Filters for `GET /v1/admin/agents`. */
+export const adminAgentFilterSchema = z.enum(['active', 'lapsed', 'never', 'suspended']);
+export type AdminAgentFilter = z.infer<typeof adminAgentFilterSchema>;
+
+/** An agent subscription bought through Google Play or the App Store, as last read from the store. */
+export const adminStoreSubscriptionRowSchema = z.object({
+  id: z.uuid(),
+  agentId: z.uuid(),
+  displayName: z.string(),
+  phone: z.string().nullable(),
+  /** 'google_play' | 'app_store' */
+  platform: z.string(),
+  productId: z.string(),
+  /** active | grace | on_hold | paused | pending | expired | revoked */
+  status: z.string(),
+  expiresAt: z.iso.datetime().nullable(),
+  autoRenewing: z.boolean(),
+  latestOrderId: z.string().nullable(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+});
+export type AdminStoreSubscriptionRowDto = z.infer<typeof adminStoreSubscriptionRowSchema>;
+
+/** One agent subscription payment: mobile money, or recorded by staff. */
+export const adminAgentPaymentSchema = z.object({
+  id: z.uuid(),
+  /** 'paynow' | 'manual' | … */
+  provider: z.string(),
+  /** Wallet for mobile money; 'cash' | 'bank' for a payment staff recorded. */
+  channel: z.string().nullable(),
+  status: z.string(),
+  amountUsdCents: z.number().int(),
+  reference: z.string().nullable(),
+  createdAt: z.iso.datetime(),
+});
+export type AdminAgentPaymentDto = z.infer<typeof adminAgentPaymentSchema>;
+
+export const adminAgentReferralSchema = z.object({
+  id: z.uuid(),
+  referredName: z.string(),
+  /** 'pending' until the recruit is verified and has paid, then 'paid'. */
+  status: z.string(),
+  coinsAwarded: z.number().int(),
+  createdAt: z.iso.datetime(),
+});
+export type AdminAgentReferralDto = z.infer<typeof adminAgentReferralSchema>;
+
+/** A staff action on an agent, from the audit log. */
+export const adminAgentActionSchema = z.object({
+  at: z.iso.datetime(),
+  adminName: z.string().nullable(),
+  action: z.string(),
+});
+export type AdminAgentActionDto = z.infer<typeof adminAgentActionSchema>;
+
+/** `GET /v1/admin/agents/:agentId`. */
+export const adminAgentDetailSchema = z.object({
+  agent: adminAgentRowSchema.extend({ joinedAt: z.iso.datetime() }),
+  storeSubscriptions: z.array(adminStoreSubscriptionRowSchema),
+  payments: z.array(adminAgentPaymentSchema),
+  referrals: z.array(adminAgentReferralSchema),
+  referralCounts: z.object({ pending: z.number().int(), paid: z.number().int() }),
+  actions: z.array(adminAgentActionSchema),
+  /** Price and cycle the "record payment" form starts from. */
+  subscriptionPriceUsdCents: z.number().int(),
+  subscriptionCycleDays: z.number().int(),
+});
+export type AdminAgentDetailDto = z.infer<typeof adminAgentDetailSchema>;
+
+const actionNoteSchema = z.string().trim().min(1, 'Add a reason').max(500);
+
+/** `POST /v1/admin/agents/:agentId/status`: suspend or reinstate. */
+export const setAgentStatusSchema = z.object({
+  status: z.enum(['active', 'suspended']),
+  note: actionNoteSchema,
+});
+export type SetAgentStatusInput = z.infer<typeof setAgentStatusSchema>;
+
+/** `POST /v1/admin/agents/:agentId/payments`: a subscription paid to staff, outside the app. */
+export const recordAgentPaymentSchema = z.object({
+  method: z.enum(['cash', 'bank']),
+  /** How many subscription cycles it pays for. */
+  cycles: z.number().int().min(1).max(12),
+  amountUsdCents: z.number().int().positive(),
+  note: actionNoteSchema,
+});
+export type RecordAgentPaymentInput = z.infer<typeof recordAgentPaymentSchema>;
+
+/** `POST /v1/admin/agents/:agentId/grants`: cover given away, with no payment. */
+export const grantAgentDaysSchema = z.object({
+  days: z.number().int().min(1).max(365),
+  note: actionNoteSchema,
+});
+export type GrantAgentDaysInput = z.infer<typeof grantAgentDaysSchema>;
+
+/** `POST /v1/admin/agents/:agentId/verification`. */
+export const setAgentVerificationSchema = z.object({
+  verificationStatus: z.enum(['verified', 'unverified']),
+  note: actionNoteSchema,
+});
+export type SetAgentVerificationInput = z.infer<typeof setAgentVerificationSchema>;
 
 export const recordCashOutSettlementSchema = z.object({
   note: z.string().trim().max(500).optional(),

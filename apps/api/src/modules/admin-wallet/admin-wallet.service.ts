@@ -1,11 +1,5 @@
 import { BadRequestException, Injectable, Optional } from '@nestjs/common';
-import {
-  formatUsd,
-  isSubscriptionActive,
-  type AdminAgentRowDto,
-  type AdminCashOutRowDto,
-  type RecordCashOutSettlementInput,
-} from '@sc/shared';
+import { formatUsd, type AdminCashOutRowDto, type RecordCashOutSettlementInput } from '@sc/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { PushService } from '../notifications/push.service';
 import type { Paged } from '@sc/shared';
@@ -61,66 +55,6 @@ export class AdminWalletService {
   }
 
   /** Agents with their subscription status, newest first. `status` narrows to active or lapsed subscriptions. */
-  async listAgents(input: {
-    q?: string | undefined;
-    subscription?: 'active' | 'lapsed' | undefined;
-    page: PageRequest;
-  }): Promise<Paged<AdminAgentRowDto>> {
-    const now = new Date();
-    const where: Prisma.AgentWhereInput = {
-      ...(input.q
-        ? {
-            user: {
-              OR: [
-                { displayName: { contains: input.q, mode: 'insensitive' } },
-                { phone: { contains: input.q } },
-              ],
-            },
-          }
-        : {}),
-      ...(input.subscription === 'active'
-        ? { subscriptionPaidUntil: { gt: now } }
-        : input.subscription === 'lapsed'
-          ? { OR: [{ subscriptionPaidUntil: null }, { subscriptionPaidUntil: { lte: now } }] }
-          : {}),
-    };
-    const [agents, total] = await this.prisma.$transaction([
-      this.prisma.agent.findMany({
-        where,
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-        include: { user: { select: { displayName: true, phone: true } } },
-        take: input.page.limit,
-        skip: input.page.offset,
-      }),
-      this.prisma.agent.count({ where }),
-    ]);
-    const sums = await this.prisma.walletTransaction.groupBy({
-      by: ['userId'],
-      where: { pool: 'agent', userId: { in: agents.map((a) => a.userId) } },
-      _sum: { coins: true },
-    });
-    const coinsByUser = new Map(sums.map((s) => [s.userId, s._sum.coins ?? 0]));
-    return toPage(
-      agents.map((agent) => ({
-        agentId: agent.id,
-        userId: agent.userId,
-        displayName: agent.user.displayName,
-        phone: agent.user.phone,
-        referralCode: agent.referralCode,
-        verificationStatus: agent.verificationStatus,
-        status: agent.status,
-        subscriptionPaidUntil: agent.subscriptionPaidUntil?.toISOString() ?? null,
-        subscriptionActive: isSubscriptionActive(
-          agent.subscriptionPaidUntil?.toISOString() ?? null,
-          now.getTime(),
-        ),
-        agentCoins: Math.max(0, coinsByUser.get(agent.userId) ?? 0),
-      })),
-      total,
-      input.page,
-    );
-  }
-
   async settleCashOut(
     transactionId: string,
     input: RecordCashOutSettlementInput,

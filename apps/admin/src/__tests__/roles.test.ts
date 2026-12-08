@@ -49,4 +49,9 @@ describe('canOpen', () => {
       expect(canOpen(role, '/account')).toBe(true);
     }
   });
+
+  it('both desks open the agents page (the API decides which actions each can take)', () => {
+    expect(canOpen('finance', '/agents')).toBe(true);
+    expect(canOpen('support', '/agents')).toBe(true);
+  });
 });

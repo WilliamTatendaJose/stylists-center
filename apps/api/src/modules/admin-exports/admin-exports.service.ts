@@ -27,6 +27,7 @@ export class AdminExportsService {
         order: { select: { reference: true, provider: { select: { displayName: true } } } },
         subscriptionProvider: { select: { displayName: true } },
         feeProvider: { select: { displayName: true } },
+        agent: { select: { user: { select: { displayName: true } } } },
       },
     });
     return toCsv(
@@ -34,7 +35,7 @@ export class AdminExportsService {
         'Date (Harare)',
         'Type',
         'Reference',
-        'Stylist',
+        'Stylist or agent',
         'Gateway',
         'Status',
         'Amount (USD)',
@@ -51,13 +52,16 @@ export class AdminExportsService {
             ? 'Order'
             : p.feeProvider
               ? 'Fee payment'
-              : 'Subscription';
+              : p.agent
+                ? 'Agent subscription'
+                : 'Subscription';
         const reference = p.booking?.reference ?? p.order?.reference ?? p.reference ?? '';
         const stylist =
           p.booking?.provider.displayName ??
           p.order?.provider.displayName ??
           p.subscriptionProvider?.displayName ??
           p.feeProvider?.displayName ??
+          p.agent?.user.displayName ??
           '';
         return [
           harareTime(p.createdAt),
@@ -68,7 +72,7 @@ export class AdminExportsService {
           p.status,
           usd(p.amountUsdCents),
           usd(p.feeUsdCents),
-          type === 'Subscription' || type === 'Fee payment'
+          type === 'Subscription' || type === 'Agent subscription' || type === 'Fee payment'
             ? 0
             : usd(p.amountUsdCents - p.feeUsdCents),
           p.externalRef,
