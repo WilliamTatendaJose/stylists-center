@@ -7,7 +7,17 @@ import * as Location from 'expo-location';
 import { ChevronLeft, MessageCircle } from 'lucide-react-native';
 import { color, layout, radius, space } from '@sc/tokens';
 import { formatInHarare } from '@sc/shared';
-import { Screen, Text, Pressable, Avatar, StatTile, ScMap, LiveDot, Button } from '@sc/ui';
+import {
+  Screen,
+  Text,
+  Pressable,
+  Avatar,
+  StatTile,
+  ScMap,
+  LiveDot,
+  Button,
+  useTheme,
+} from '@sc/ui';
 import { useProvider } from '../../src/api/hooks/useProviders.js';
 import { useRoute } from '../../src/api/hooks/useGeo.js';
 import { useSessionStore, useTripStore } from '../../src/state/index.js';
@@ -36,7 +46,7 @@ function haversineKm(a: LatLng, b: LatLng): number {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: color.bg },
+  root: { flex: 1 },
   mapPane: { position: 'relative' },
   map: { ...StyleSheet.absoluteFill },
   circleButton: {
@@ -45,7 +55,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: color.bg,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -78,7 +87,6 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: color.divider,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -94,7 +102,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.screenX,
     paddingTop: space.ml,
     borderTopWidth: 1,
-    borderTopColor: color.divider,
   },
   footerButton: { flex: 1 },
 });
@@ -105,6 +112,8 @@ export default function Trip() {
   const onBack = useBack('/(tabs)/bookings');
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
+  // The stylesheet holds layout only: colours follow the light/dark theme.
+  const { colors, isDark } = useTheme();
   const location = useSessionStore((s) => s.location);
   const arrived = useTripStore((s) => s.arrived);
   const etaShared = useTripStore((s) => s.etaShared);
@@ -197,8 +206,8 @@ export default function Trip() {
   };
 
   return (
-    <View style={styles.root}>
-      <StatusBar style="dark" />
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <View style={[styles.mapPane, { height: windowHeight * 0.46 }]}>
         <ScMap
           center={[currentPosition.lng, currentPosition.lat]}
@@ -224,9 +233,9 @@ export default function Trip() {
           accessibilityRole="button"
           accessibilityLabel="Back"
           onPress={onBack}
-          style={[styles.circleButton, { top: insets.top + 12 }]}
+          style={[styles.circleButton, { top: insets.top + 12, backgroundColor: colors.bg }]}
         >
-          <ChevronLeft size={20} strokeWidth={1.9} color={color.text} />
+          <ChevronLeft size={20} strokeWidth={1.9} color={colors.text} />
         </Pressable>
         {liveLocation ? (
           <View style={[styles.livePill, { top: insets.top + 12 }]}>
@@ -270,9 +279,9 @@ export default function Trip() {
               accessibilityRole="button"
               accessibilityLabel={`Message ${provider.displayName}`}
               onPress={goMessage}
-              style={styles.messageButton}
+              style={[styles.messageButton, { borderColor: colors.divider }]}
             >
-              <MessageCircle size={17} strokeWidth={1.8} color={color.text} />
+              <MessageCircle size={17} strokeWidth={1.8} color={colors.text} />
             </Pressable>
           </View>
 
@@ -298,7 +307,12 @@ export default function Trip() {
         </View>
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 20) }]}>
+      <View
+        style={[
+          styles.footer,
+          { paddingBottom: Math.max(insets.bottom, 20), borderTopColor: colors.divider },
+        ]}
+      >
         <Button
           label={etaShared ? 'ETA sent' : 'Share ETA'}
           variant="secondary"
