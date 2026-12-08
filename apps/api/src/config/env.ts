@@ -9,6 +9,9 @@ import { payChannelSchema } from '@sc/shared';
  * Firebase owns end-user credentials. These values initialise the Admin SDK
  * used to verify short-lived ID tokens before an app session is issued.
  */
+
+/** OSRM's public demo server: fine for development, never for production. */
+export const PUBLIC_OSRM_DEMO_URL = 'https://router.project-osrm.org';
 export const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -147,11 +150,11 @@ export const envSchema = z
     // tests can point it at a local stub instead of the internet.
     EXPO_PUSH_API_URL: z.url().default('https://exp.host/--/api/v2/push/send'),
 
-    // Free public demo instance — no key, no cost, fine for dev/testing. A
-    // self-hosted OSRM or a paid Directions API is the production swap (plan
-    // risk R2); one env var is the entire migration since geo.service.ts
-    // only ever calls whatever this points at.
-    OSRM_BASE_URL: z.url().default('https://router.project-osrm.org'),
+    // Road routing. The default is OSRM's free public demo server, for
+    // development only: it receives every request's coordinates and its usage
+    // policy forbids production use. Production runs our own server
+    // (infra/docker/osrm, the Railway `osrm` service), reached privately.
+    OSRM_BASE_URL: z.url().default(PUBLIC_OSRM_DEMO_URL),
 
     // Universal Links (iOS) / App Links (Android) for shared provider-profile
     // links — see app-links.controller.ts. Neither ID below is a secret in
@@ -185,6 +188,15 @@ export const envSchema = z
             message: `${key} is required in production for Firebase authentication.`,
           });
         }
+      }
+      // Client locations must not go to a third party with no agreement.
+      if (new URL(env.OSRM_BASE_URL).hostname === new URL(PUBLIC_OSRM_DEMO_URL).hostname) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['OSRM_BASE_URL'],
+          message:
+            'OSRM_BASE_URL must point at our own routing server in production, not the public demo.',
+        });
       }
       if (env.PAYMENT_PROVIDER === 'fake') {
         ctx.addIssue({

@@ -314,6 +314,31 @@ Into production: stop `api`, restore into an empty `db` with the same
 `prisma migrate deploy` on boot sees the restored migration history and
 does nothing.
 
+## 6. `osrm` — road routing for Zimbabwe
+
+Distances, travel times and turn-by-turn steps from a client to a stylist
+(`geo.service.ts`). Self-hosted so client locations stay on our own
+infrastructure; the public OSRM demo server received every request's
+coordinates and forbids production use. The API refuses to start in
+production while `OSRM_BASE_URL` still points at it.
+
+- Empty service named `osrm`, deployed from `infra/docker/osrm` with
+  `railway up` (like `redis`): the Dockerfile downloads OpenStreetMap's
+  Zimbabwe extract from Geofabrik and prepares it at build time, so there's
+  no volume. Build takes a few minutes and peaks around 150 MB of memory.
+- No public domain. It listens on `[::]:5000` on the private network.
+- On `api`: `OSRM_BASE_URL=http://${{osrm.RAILWAY_PRIVATE_DOMAIN}}:5000`
+
+If it's down, routes fall back to a straight line with an estimated time,
+so the app keeps working.
+
+**Refreshing the map** (new roads), every few months:
+
+```bash
+cd infra/docker/osrm
+railway up --service osrm --ci
+```
+
 ## First deploy order
 
 1. `db`, then `redis` — wait for both to come up healthy.
