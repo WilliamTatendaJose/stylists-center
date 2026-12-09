@@ -1,13 +1,16 @@
-/* global Response, URL, URLSearchParams, crypto, TextEncoder */
+/* global Response, URL, URLSearchParams, crypto, TextEncoder, console */
 // Serves the "coming soon" page on the bare stylistscenter.com (and www), and
 // collects Android test sign-ups into the D1 database bound as DB.
 // The API and admin console live on their own subdomains on Railway and never
 // reach this Worker. Deploy with ./deploy.sh; see README.md.
 //
-// Bindings: DB (D1), EXPORT_KEY and IP_SALT (secrets).
+// Bindings: DB (D1), NOTIFY (send_email), and the secrets EXPORT_KEY,
+// IP_SALT and NOTIFY_TO.
+import { EmailMessage } from 'cloudflare:email';
 import html from './index.html';
 import logo from './logo.png';
 import icon from './icon.png';
+import { notifyNewTester } from './notify.js';
 
 const assets = {
   '/logo.png': logo,
@@ -59,7 +62,7 @@ async function readSignup(request) {
   return { email: form.get('email'), trap: form.get('website'), viaForm: true };
 }
 
-async function signup(request, env) {
+async function signup(request, env, ctx) {
   if ((Number(request.headers.get('content-length')) || 0) > 2048) {
     return json({ ok: false, error: 'Request too large.' }, 413);
   }
@@ -97,9 +100,21 @@ async function signup(request, env) {
   }
 
   // Signing up twice is not an error: the person is on the list either way.
-  await env.DB.prepare('INSERT OR IGNORE INTO testers (email, ip_hash) VALUES (?, ?)')
+  const inserted = await env.DB.prepare(
+    'INSERT OR IGNORE INTO testers (email, ip_hash) VALUES (?, ?)',
+  )
     .bind(email, ipHash)
     .run();
+  // Only a genuinely new address is news. The email goes out after the
+  // response, so it never slows the form or turns a saved sign-up into an error.
+  if (inserted.meta?.changes === 1) {
+    ctx.waitUntil(
+      env.DB.prepare('SELECT COUNT(*) AS n FROM testers')
+        .first('n')
+        .then((total) => notifyNewTester(env, EmailMessage, email, total))
+        .catch((error) => console.error('Tester notification failed:', error)),
+    );
+  }
   return done(200, { ok: true });
 }
 
@@ -122,7 +137,7 @@ async function exportCsv(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.hostname === 'www.stylistscenter.com') {
@@ -134,7 +149,7 @@ export default {
       if (request.method !== 'POST') {
         return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
       }
-      return signup(request, env);
+      return signup(request, env, ctx);
     }
     if (url.pathname === '/testers.csv' && request.method === 'GET') {
       return exportCsv(request, env, url);

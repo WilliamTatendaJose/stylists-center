@@ -47,3 +47,22 @@ Variables and Secrets), never committed:
 
 The Play opt-in link in `index.html` only works for addresses already on the
 testers list.
+
+### Email when someone signs up
+
+Each new sign-up (not repeats) sends a short email with the tester's address,
+the running total and a link to the internal testing track in Play Console, so
+you can add them to the testers list. It is sent through Cloudflare Email
+Routing via the `NOTIFY` send_email binding that `deploy.sh` attaches.
+
+It stays off until the recipient is set:
+
+1. In the Cloudflare dashboard, Email Routing → Destination addresses, add the
+   address that should get the emails and click the link Cloudflare sends it.
+   Email Routing can only deliver to verified destinations.
+2. Set the recipient as a Worker secret (it is kept out of this repo):
+   `wrangler secret put NOTIFY_TO --name stylistscenter-coming-soon`.
+
+To change the recipient, verify the new address and set `NOTIFY_TO` again. To
+turn notifications off, delete the `NOTIFY_TO` secret. A failed send is logged
+and never blocks the sign-up.

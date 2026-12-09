@@ -3,8 +3,8 @@
 # Needs CLOUDFLARE_API_TOKEN with Workers Scripts:Edit on the account and
 # Workers Routes:Edit on the stylistscenter.com zone.
 #
-# The secrets EXPORT_KEY and IP_SALT are set once, outside this script (see
-# README.md); keep_bindings carries them over on every redeploy.
+# The secrets EXPORT_KEY, IP_SALT and NOTIFY_TO are set once, outside this
+# script (see README.md); keep_bindings carries them over on every redeploy.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -19,8 +19,9 @@ AUTH=(-H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN
 # text/plain parts become Text modules, application/octet-stream Data modules
 # (an ArrayBuffer), which is what worker.js imports.
 curl -fsS -X PUT "$API/accounts/$ACCOUNT_ID/workers/scripts/$SCRIPT" "${AUTH[@]}" \
-  -F "metadata={\"main_module\":\"worker.js\",\"compatibility_date\":\"2026-12-01\",\"bindings\":[{\"type\":\"d1\",\"name\":\"DB\",\"id\":\"$D1_ID\"}],\"keep_bindings\":[\"secret_text\"]};type=application/json" \
+  -F "metadata={\"main_module\":\"worker.js\",\"compatibility_date\":\"2026-12-01\",\"bindings\":[{\"type\":\"d1\",\"name\":\"DB\",\"id\":\"$D1_ID\"},{\"type\":\"send_email\",\"name\":\"NOTIFY\"}],\"keep_bindings\":[\"secret_text\"]};type=application/json" \
   -F 'worker.js=@worker.js;type=application/javascript+module' \
+  -F 'notify.js=@notify.js;type=application/javascript+module' \
   -F 'index.html=@index.html;type=text/plain' \
   -F 'logo.png=@logo.png;type=application/octet-stream' \
   -F 'icon.png=@icon.png;type=application/octet-stream' >/dev/null
