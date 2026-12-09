@@ -1,32 +1,48 @@
-/* global crypto, console */
+/* global crypto, console, btoa, TextEncoder */
 // Emails the team when someone new joins the Android test list, so they can be
 // added to Play Console's internal testing list. Sent with Cloudflare Email
 // Routing's send_email binding (NOTIFY), which only delivers to addresses
 // verified in Email Routing. The recipient is the NOTIFY_TO secret, so no
-// personal address sits in the repo. Without both, nothing is sent.
+// personal address sits in the repo. Without both, nothing is sent. Each email
+// carries the whole list as a CSV attachment, ready to upload to Play Console.
 
 /** Play Console → Stylists Center → Internal testing, where testers are added. */
 export const PLAY_TESTERS_URL =
   'https://play.google.com/console/u/0/developers/6890568026206656324/app/4973397028013909800/tracks/internal-testing';
 
 const FROM = 'testers@stylistscenter.com';
+const CSV_NAME = 'stylists-center-testers.csv';
+
+/** One address per line, no header: the format Play Console's tester email lists accept. */
+export function testersCsv(emails) {
+  return emails.join('\n') + (emails.length ? '\n' : '');
+}
+
+/** Base64 of the UTF-8 text, wrapped at 76 characters as MIME requires. */
+function base64Lines(text) {
+  let binary = '';
+  for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte);
+  return (btoa(binary).match(/.{1,76}/g) || ['']).join('\r\n');
+}
 
 /**
  * A plain-text RFC 5322 message. `testerEmail` has already passed the sign-up
  * check, which allows no whitespace, so it can't smuggle extra header lines;
  * the check here is a second guard in case that ever changes.
  */
-export function buildNotification({ to, testerEmail, total, now = new Date(), id }) {
+export function buildNotification({ to, testerEmail, emails, now = new Date(), id }) {
   if (/[\r\n]/.test(testerEmail) || /[\r\n]/.test(to)) {
     throw new Error('Line breaks are not allowed in addresses');
   }
+  const boundary = `sc-${id}`;
   const body = [
     `${testerEmail} just joined the Stylists Center Android test list.`,
     '',
-    `People on the list: ${String(total)}.`,
+    `People on the list: ${String(emails.length)}. The full list is attached as ${CSV_NAME}.`,
     '',
-    'To let them install the app, add the address in Play Console:',
-    'Testing > Internal testing > Testers > your email list.',
+    'To let them install the app, add them in Play Console:',
+    'Testing > Internal testing > Testers > your email list. Either type the',
+    'new address, or upload the attached file to replace the list in one go.',
     PLAY_TESTERS_URL,
     '',
     'Once added, they can join with the opt-in link on stylistscenter.com.',
@@ -40,10 +56,20 @@ export function buildNotification({ to, testerEmail, total, now = new Date(), id
     `Date: ${now.toUTCString()}`,
     `Message-ID: <${id}@stylistscenter.com>`,
     'MIME-Version: 1.0',
+    `Content-Type: multipart/mixed; boundary="${boundary}"`,
+    '',
+    `--${boundary}`,
     'Content-Type: text/plain; charset=utf-8',
     'Content-Transfer-Encoding: 8bit',
     '',
     body,
+    `--${boundary}`,
+    `Content-Type: text/csv; charset=utf-8; name="${CSV_NAME}"`,
+    `Content-Disposition: attachment; filename="${CSV_NAME}"`,
+    'Content-Transfer-Encoding: base64',
+    '',
+    base64Lines(testersCsv(emails)),
+    `--${boundary}--`,
     '',
   ].join('\r\n');
 }
@@ -54,13 +80,13 @@ export function buildNotification({ to, testerEmail, total, now = new Date(), id
  * `EmailMessage` comes from `cloudflare:email`, passed in so this module stays
  * importable outside Workers (for tests).
  */
-export async function notifyNewTester(env, EmailMessage, testerEmail, total) {
+export async function notifyNewTester(env, EmailMessage, testerEmail, emails) {
   if (!env.NOTIFY || !env.NOTIFY_TO) return 'skipped';
   try {
     const raw = buildNotification({
       to: env.NOTIFY_TO,
       testerEmail,
-      total,
+      emails,
       id: crypto.randomUUID(),
     });
     await env.NOTIFY.send(new EmailMessage(FROM, env.NOTIFY_TO, raw));

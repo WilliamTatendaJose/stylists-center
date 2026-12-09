@@ -10,7 +10,7 @@ import { EmailMessage } from 'cloudflare:email';
 import html from './index.html';
 import logo from './logo.png';
 import icon from './icon.png';
-import { notifyNewTester } from './notify.js';
+import { notifyNewTester, testersCsv } from './notify.js';
 
 const assets = {
   '/logo.png': logo,
@@ -109,24 +109,29 @@ async function signup(request, env, ctx) {
   // response, so it never slows the form or turns a saved sign-up into an error.
   if (inserted.meta?.changes === 1) {
     ctx.waitUntil(
-      env.DB.prepare('SELECT COUNT(*) AS n FROM testers')
-        .first('n')
-        .then((total) => notifyNewTester(env, EmailMessage, email, total))
+      env.DB.prepare('SELECT email FROM testers ORDER BY created_at')
+        .all()
+        .then(({ results }) =>
+          notifyNewTester(
+            env,
+            EmailMessage,
+            email,
+            results.map((r) => r.email),
+          ),
+        )
         .catch((error) => console.error('Tester notification failed:', error)),
     );
   }
   return done(200, { ok: true });
 }
 
-// One address per line, no header: the format Play Console's tester email
-// lists accept as a CSV upload.
 async function exportCsv(request, env, url) {
   const key = url.searchParams.get('key') || '';
   if (!env.EXPORT_KEY || !safeEqual(key, env.EXPORT_KEY)) {
     return new Response('Not found', { status: 404 });
   }
   const { results } = await env.DB.prepare('SELECT email FROM testers ORDER BY created_at').all();
-  return new Response(results.map((r) => r.email).join('\n') + (results.length ? '\n' : ''), {
+  return new Response(testersCsv(results.map((r) => r.email)), {
     headers: {
       ...securityHeaders,
       'content-type': 'text/csv; charset=utf-8',

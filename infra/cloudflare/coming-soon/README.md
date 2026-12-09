@@ -52,7 +52,9 @@ testers list.
 
 Each new sign-up (not repeats) sends a short email with the tester's address,
 the running total and a link to the internal testing track in Play Console, so
-you can add them to the testers list. It is sent through Cloudflare Email
+you can add them to the testers list. The whole list comes attached as
+`stylists-center-testers.csv`, in the same one-address-per-line format as the
+export link, so you can upload it to Play Console's email list instead of typing. It is sent through Cloudflare Email
 Routing via the `NOTIFY` send_email binding that `deploy.sh` attaches.
 
 It stays off until the recipient is set:
