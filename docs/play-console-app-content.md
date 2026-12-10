@@ -12,6 +12,28 @@ _Check before submitting:_ open the privacy page in a browser. Its text comes fr
 **Terms and privacy** page. If it still says "…will be published here before launch", paste in the draft
 policy from `docs/store-readiness.md` first. Play rejects placeholder policies.
 
+## Submission order (10 Dec 2026)
+
+Play Console has no API for the App content forms, so these are filled in by hand. Work top to bottom;
+each item points to its section below.
+
+1. **Publish the privacy policy first.** Fill the brackets in `docs/privacy-policy.md`, paste it into the
+   admin console's Terms and privacy page, then open `https://api.stylistscenter.com/legal/privacy` and
+   check it shows. Then section 1.
+2. **Create the three reviewer accounts** on a phone and give them sample data (section 2).
+3. Sections 3–9 in the order the dashboard lists them: Ads, Content rating, Target audience, Data safety,
+   Government apps, Financial features, Health.
+4. **Category and contact details** (section 10). Needs a support email.
+5. **Store listing** (section 11). Graphics are in `docs/play-store/`:
+   - `play-icon-512.png`: app icon, 512 × 512, from the app's own icon.
+   - `feature-graphic-1024x500.png`: feature graphic, 1024 × 500, no transparency.
+   - Phone screenshots (2–8, at least 1080 px on the short side): take them on a phone from the Play
+     build, with the reviewer accounts' sample data. Play requires screenshots to show the real app.
+6. **Send for review.** Publishing overview → Send changes for review. A new release on a closed or
+   production track goes to review; internal testing releases are not reviewed in the same way.
+   _Check:_ personal developer accounts created after 13 Nov 2023 must run a closed test with at least
+   12 opted-in testers for 14 days before they can apply for production. Organisation accounts are exempt.
+
 ---
 
 ## 1. Set privacy policy
@@ -125,7 +147,7 @@ _Check: this one is a judgment call._ The app is a booking marketplace, but it h
 
 - Clients pay stylists and shops directly (cash, or the stylist's own mobile money number). The app
   doesn't handle that money. Stylists pay their platform fees to Stylists Center through a licensed
-  processor (Paynow/Pesepay).
+  processor (Paynow).
 - Stylists, shops and agents have an earnings balance they can cash out to mobile money. There's no top-up
   and no sending money to other users.
 

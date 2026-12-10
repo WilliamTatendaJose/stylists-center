@@ -65,7 +65,7 @@ Contact us about privacy at [privacy email] or [support phone/WhatsApp].
 **Payments you make to us**
 
 - Stylists' platform fees and agents' subscriptions paid by mobile money or card are processed by our
-  payment processor, [Paynow / Pesepay]. We receive the payment result and reference, and the mobile money
+  payment processor, Paynow. We receive the payment result and reference, and the mobile money
   number you paid from. We don't receive or store card numbers.
 - Agent subscriptions bought in the Google Play version of the app are processed by Google Play. We receive
   the subscription status and order reference from Google, not your payment details.
@@ -117,7 +117,7 @@ and only as needed:
 
 - **Google Firebase**: sign-in.
 - **Google Play**: agent subscriptions in the Play version of the app.
-- **[Paynow / Pesepay]**: payments made to us by mobile money or card.
+- **Paynow**: payments made to us by mobile money or card.
 - **Expo and Google Firebase Cloud Messaging**: delivering notifications.
 - **MapTiler**: maps and place search (receives the map area you view and what you search for).
 - **Sentry**: crash and error reports.
@@ -129,7 +129,7 @@ sale or reorganisation of our business, in which case this policy continues to a
 
 ### 5. Where your information is stored
 
-Our servers and service providers are outside Zimbabwe, mainly in [the United States / Europe]. We use
+Our servers and service providers are outside Zimbabwe, mainly in the United States. We use
 providers that protect data with security measures comparable to those required in Zimbabwe, and we
 transfer only what each provider needs.
 
@@ -204,9 +204,10 @@ policy has to disclose.
 
 - **Company details** and a privacy contact. A separate address such as privacy@stylistscenter.com is best
   practice.
-- **Which processor is live**: Paynow or Pesepay (`PAYMENT_PROVIDER` on Railway).
-- **Where the servers are**: Railway's API didn't report the region. Check the service's Settings →
-  Region in Railway, and the R2 bucket's location in Cloudflare.
+- ~~Which processor is live~~: **Paynow** (`PAYMENT_PROVIDER=paynow` on Railway, checked 10 Dec 2026).
+- **Where the servers are**: filled in as the United States. Railway's deployment config names the
+  `sfo` region (US West), _inferred from that config, confirm in the service's Settings → Region_. Files
+  are in Cloudflare R2 with automatic location, which Cloudflare places near where the bucket was created.
 - **Sentry**: keep its paragraph only if production builds have `EXPO_PUBLIC_SENTRY_DSN` set.
 - **Legal record-keeping period** for financial records (often quoted as 6 years in Zimbabwe; check with
   your accountant).
