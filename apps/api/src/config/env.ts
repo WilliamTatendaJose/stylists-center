@@ -156,6 +156,11 @@ export const envSchema = z
     // (infra/docker/osrm, the Railway `osrm` service), reached privately.
     OSRM_BASE_URL: z.url().default(PUBLIC_OSRM_DEMO_URL),
 
+    // Public support address shown on /delete-account, so people who can no
+    // longer sign in can still ask for deletion (Google Play requires a way to
+    // request it without the app). Unset: the page points to the app's Help page.
+    SUPPORT_EMAIL: z.email().optional(),
+
     // Universal Links (iOS) / App Links (Android) for shared provider-profile
     // links — see app-links.controller.ts. Neither ID below is a secret in
     // the access-granting sense (both end up published, unauthenticated, in
