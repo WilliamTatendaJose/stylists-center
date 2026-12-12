@@ -151,11 +151,19 @@ _Check: this one is a judgment call._ The app is a booking marketplace, but it h
 - Stylists, shops and agents have an earnings balance they can cash out to mobile money. There's no top-up
   and no sending money to other users.
 
-**Decided (client, 12 Dec 2026):** declare **Mobile payments and digital wallets → Digital wallet** (the closest match to an
-earnings balance with cash-out). Leave loans, banking, trading and crypto unticked. If Play then asks for
-a licence, say that payments are processed by the licensed processor and the app only records balances.
-Choosing "My app doesn't provide any financial features" is simpler, but a reviewer who sees cash-out
-could call it a false declaration.
+**Changed 12 Dec 2026, after Play rejected the closed test:** declare **"My app doesn't provide any financial
+features"**. Declaring "Digital wallet" (the earlier choice) made Play reject the app under the Play Console
+Requirements policy, because apps with that feature may only be published from an organization account,
+and this is an individual account.
+
+Why "none" is accurate: the app never holds users' money. Clients pay providers directly, platform fees go
+through Paynow, and coins are a loyalty and referral rewards programme funded by Stylists Center. Clients
+can only spend their coins in the app. Agents can redeem reward coins for a payout from Stylists Center,
+the same as a referral bonus. There is no top-up, no stored balance bought by the user, and no sending
+money between users.
+
+If the client later wants a real wallet (users adding money, or paying each other), the app must move to
+an organization account first (needs a D-U-N-S number for Stylists Center Incorporation).
 
 ## 9. Health
 
