@@ -26,6 +26,19 @@ All created with the Firebase admin key, email pre-verified, no real mailbox beh
 | Farai Locs Lounge      | Hairdressing | Greendale      | seed-farai-locs@stylistscenter.com |
 | Vimbai Wigs & Installs | Hairdressing | Milton Park    | seed-vimbai@stylistscenter.com     |
 
+## Seed clients and Tendai's reviews
+
+Four seed clients each have one finished booking with Tendai Review Styles and a review, giving a 4.75 rating
+and 4 completed jobs. Each finished booking also created a cash payment record, a platform fee charged to
+Tendai, and reward coins for the client. Remove or void these with the accounts.
+
+| Client       | Email                                  | Booking           | Review |
+| ------------ | -------------------------------------- | ----------------- | ------ |
+| Mufaro C.    | seed-client-mufaro@stylistscenter.com  | Box braids        | 5      |
+| Rumbidzai M. | seed-client-rumbi@stylistscenter.com   | Wash and blow-dry | 5      |
+| Tanaka N.    | seed-client-tanaka@stylistscenter.com  | Cornrows          | 4      |
+| Shamiso K.   | seed-client-shamiso@stylistscenter.com | Box braids        | 5      |
+
 ## Removing them
 
 Suspend or delete each account in the admin console (Users), or ask Claude to delete them through the
