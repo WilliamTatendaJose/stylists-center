@@ -50,7 +50,7 @@ in the console, so they're ordinary accounts.
 
 | Name            | Username                               | Password                | Instructions                                                                                                                                                                       |
 | --------------- | -------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Client account  | play-review-client@stylistscenter.com  | (not in repo, see chat) | Open the app, tap Sign in, choose email, enter these details. Browse stylists near Harare, open a stylist, book a service, and use the Shop tab.                                   |
+| Client account  | play-review-client@stylistscenter.com  | (not in repo, see chat) | Open the app, tap Sign in, choose email, enter these details. Browse stylists near Harare, open a stylist, book a service, and use the Market tab.                                 |
 | Stylist account | play-review-stylist@stylistscenter.com | (not in repo, see chat) | Same sign-in. A stylist in Avondale, Harare with services, a portfolio and an approved shop with four products, so the stylist dashboard, bookings, shop and chat can be reviewed. |
 | Agent account   | play-review-agent@stylistscenter.com   | (not in repo, see chat) | Same sign-in. Profile → Agent shows the agent subscription, sold through Google Play Billing (product agent_fee).                                                                  |
 
