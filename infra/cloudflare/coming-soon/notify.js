@@ -1,14 +1,14 @@
 /* global crypto, console, btoa, TextEncoder */
 // Emails the team when someone new joins the Android test list, so they can be
-// added to Play Console's internal testing list. Sent with Cloudflare Email
+// added to Play Console's closed testing list. Sent with Cloudflare Email
 // Routing's send_email binding (NOTIFY), which only delivers to addresses
 // verified in Email Routing. The recipient is the NOTIFY_TO secret, so no
 // personal address sits in the repo. Without both, nothing is sent. Each email
 // carries the whole list as a CSV attachment, ready to upload to Play Console.
 
-/** Play Console → Stylists Center → Internal testing, where testers are added. */
+/** Play Console → Stylists Center → Closed testing (Alpha) → Testers, where testers are added. */
 export const PLAY_TESTERS_URL =
-  'https://play.google.com/console/u/0/developers/6890568026206656324/app/4973397028013909800/tracks/internal-testing';
+  'https://play.google.com/console/u/0/developers/6890568026206656324/app/4973397028013909800/tracks/4699488715866231086?tab=testers';
 
 const FROM = 'testers@stylistscenter.com';
 const CSV_NAME = 'stylists-center-testers.csv';
@@ -41,11 +41,11 @@ export function buildNotification({ to, testerEmail, emails, now = new Date(), i
     `People on the list: ${String(emails.length)}. The full list is attached as ${CSV_NAME}.`,
     '',
     'To let them install the app, add them in Play Console:',
-    'Testing > Internal testing > Testers > your email list. Either type the',
+    'Testing > Closed testing > Alpha > Testers > your email list. Either type the',
     'new address, or upload the attached file to replace the list in one go.',
     PLAY_TESTERS_URL,
     '',
-    'Once added, they can join with the opt-in link on stylistscenter.com.',
+    'Once added, they tap Become a tester on the opt-in page (linked from stylistscenter.com).',
     '',
     '(Sent automatically by the stylistscenter.com sign-up form.)',
   ].join('\r\n');

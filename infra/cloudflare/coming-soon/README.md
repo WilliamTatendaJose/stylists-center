@@ -32,10 +32,11 @@ SHA-256 hash, for that limit.
 To add sign-ups to Play: download
 `https://stylistscenter.com/testers.csv?key=<EXPORT_KEY>` (one address per
 line, the format Play Console takes), then in Play Console → Testing →
-Internal testing → Testers, upload it to the email list. The file always
-holds everyone who has signed up; re-uploading people already on the list is
-harmless. Internal testing allows up to 100 testers; past that, move to a
-closed testing track.
+Closed testing → Alpha → Testers, upload it to the email list. The file
+always holds everyone who has signed up; re-uploading people already on the
+list is harmless. Each tester then opts in at
+https://play.google.com/apps/testing/zw.co.stylistscenter.app ("Become a
+tester"); only opted-in testers count towards Play's 12-tester requirement.
 
 Secrets, set in the Cloudflare dashboard (Workers → this Worker → Settings →
 Variables and Secrets), never committed:
