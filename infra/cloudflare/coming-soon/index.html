@@ -205,6 +205,16 @@
       .status.err {
         color: var(--accent-soft);
       }
+      .test .steps {
+        text-align: left;
+        margin: 18px auto 0;
+        padding-left: 22px;
+        max-width: 460px;
+        line-height: 1.55;
+      }
+      .test .steps li {
+        margin: 6px 0;
+      }
       .test .fine {
         margin-top: 14px;
         color: var(--meta);
@@ -263,13 +273,25 @@
           <button type="submit">Join the test</button>
         </form>
         <div class="status" id="test-status" role="status" aria-live="polite"></div>
-        <p class="fine">
-          Already got our invite?
-          <a href="https://play.google.com/apps/internaltest/4700470780629001556" rel="noopener"
-            >Open the Android test</a
-          >
-          on your phone. We only use your email to invite you to the test.
-        </p>
+        <ol class="steps">
+          <li>Leave your email above. We add you to the test, usually within a day.</li>
+          <li>
+            On your phone, open the
+            <a href="https://play.google.com/apps/testing/zw.co.stylistscenter.app" rel="noopener"
+              >tester page</a
+            >
+            and tap <strong>Become a tester</strong>. Use the same Google account.
+          </li>
+          <li>
+            Install
+            <a
+              href="https://play.google.com/store/apps/details?id=zw.co.stylistscenter.app"
+              rel="noopener"
+              >Stylists Center from Google Play</a
+            >. Please keep it installed while we test.
+          </li>
+        </ol>
+        <p class="fine">We only use your email to invite you to the test.</p>
       </section>
     </main>
     <footer>© <span id="y">2026</span> Stylists Center</footer>
@@ -285,7 +307,7 @@
       const joined = new URLSearchParams(location.search).get('joined');
       if (joined === '1')
         show(
-          "You're on the list. Once we've added you, the Android test link below will work on your phone.",
+          "You're on the list. Once we've added you, follow steps 2 and 3 below on your phone.",
           true,
         );
       if (joined === '0') show('That didn’t work. Check the email and try again.', false);
@@ -310,7 +332,7 @@
           if (res.ok && data.ok) {
             form.reset();
             show(
-              "You're on the list. Once we've added you, the Android test link below will work on your phone.",
+              "You're on the list. Once we've added you, follow steps 2 and 3 below on your phone.",
               true,
             );
           } else {
