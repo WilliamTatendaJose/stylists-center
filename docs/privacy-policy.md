@@ -26,7 +26,7 @@ beauty shops and agents in Zimbabwe. This policy explains what personal informat
 can see it, and the choices you have.
 
 **Who we are.** Stylists Center Incorporation (registration number 74936A0212026), 6 McChlery Avenue,
-Eastlea, Harare, Zimbabwe. Contact us about privacy at info@stylistscenter.com or +263 71 149 6937.
+Eastlea, Harare, Zimbabwe. Contact us about privacy at support@stylistscenter.com or +263 71 149 6937.
 
 ### 1. What we collect
 
@@ -150,7 +150,7 @@ transfer only what each provider needs.
 ### 7. Your choices and rights
 
 - **See and correct:** you can view and edit most of your information in the app. To get a copy of the
-  information we hold about you, or to correct something you can't edit, contact us at info@stylistscenter.com.
+  information we hold about you, or to correct something you can't edit, contact us at support@stylistscenter.com.
   We'll reply within 30 days.
 - **Location:** you can turn off location permission in your phone's settings at any time. You can still
   search by choosing an area by hand.
@@ -182,8 +182,7 @@ in the app before they take effect.
 
 ### 11. Contact
 
-Stylists Center Incorporation, 6 McChlery Avenue, Eastlea, Harare, Zimbabwe. Privacy: info@stylistscenter.com.
-Support: support@stylistscenter.com. Phone/WhatsApp: +263 71 149 6937.
+Stylists Center Incorporation, 6 McChlery Avenue, Eastlea, Harare, Zimbabwe. Email: support@stylistscenter.com. Phone/WhatsApp: +263 71 149 6937.
 
 ---
 
