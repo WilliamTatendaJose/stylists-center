@@ -5,11 +5,11 @@ launch**: real users can see and try to book these. Passwords are not stored in 
 
 ## Reviewer accounts (keep until Play approves the app)
 
-| Account        | Email                                  | Notes                                                             |
-| -------------- | -------------------------------------- | ----------------------------------------------------------------- |
-| Client         | play-review-client@stylistscenter.com  | Rudo Review                                                       |
-| Stylist + shop | play-review-stylist@stylistscenter.com | Tendai Review Styles, Avondale. Approved shop with 4 products     |
-| Agent          | play-review-agent@stylistscenter.com   | Farai Review. Verification used placeholder "TEST ACCOUNT" images |
+| Account        | Email                                  | Notes                                                                      |
+| -------------- | -------------------------------------- | -------------------------------------------------------------------------- |
+| Client         | play-review-client@stylistscenter.com  | Rudo Review                                                                |
+| Stylist + shop | play-review-stylist@stylistscenter.com | Tendai Review Styles, Avondale. Approved shop with 6 products (2 Vaseline) |
+| Agent          | play-review-agent@stylistscenter.com   | Farai Review. Verification used placeholder "TEST ACCOUNT" images          |
 
 ## Seed stylists for the map (no photos)
 
