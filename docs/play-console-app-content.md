@@ -48,11 +48,11 @@ Reviewers can't receive SMS or use your Google account, so give them **email + p
 app supports email sign-up (Sign up → email). Create the accounts on a phone with the store build, not
 in the console, so they're ordinary accounts.
 
-| Name            | Username    | Password       | Instructions                                                                                                                                     |
-| --------------- | ----------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client account  | **[email]** | **[password]** | Open the app, tap Sign in, choose email, enter these details. Browse stylists near Harare, open a stylist, book a service, and use the Shop tab. |
-| Stylist account | **[email]** | **[password]** | Same sign-in. This account is a verified stylist with services and a portfolio, so the stylist dashboard, bookings and chat can be reviewed.     |
-| Agent account   | **[email]** | **[password]** | Same sign-in. Profile → Agent shows the agent subscription, sold through Google Play Billing (product agent_fee).                                |
+| Name            | Username                               | Password                | Instructions                                                                                                                                                                       |
+| --------------- | -------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Client account  | play-review-client@stylistscenter.com  | (not in repo, see chat) | Open the app, tap Sign in, choose email, enter these details. Browse stylists near Harare, open a stylist, book a service, and use the Shop tab.                                   |
+| Stylist account | play-review-stylist@stylistscenter.com | (not in repo, see chat) | Same sign-in. A stylist in Avondale, Harare with services, a portfolio and an approved shop with four products, so the stylist dashboard, bookings, shop and chat can be reviewed. |
+| Agent account   | play-review-agent@stylistscenter.com   | (not in repo, see chat) | Same sign-in. Profile → Agent shows the agent subscription, sold through Google Play Billing (product agent_fee).                                                                  |
 
 Add under "Any other information":
 
@@ -71,7 +71,7 @@ the reviewer can see the purchase screen.
 
 ## 4. Content rating
 
-Category: **All other app types**. Email: **[support email]**.
+Category: **All other app types**. Email: **support@stylistscenter.com**.
 
 | Question (paraphrased)                      | Answer  | Why                                                                                                 |
 | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------- |
@@ -151,7 +151,7 @@ _Check: this one is a judgment call._ The app is a booking marketplace, but it h
 - Stylists, shops and agents have an earnings balance they can cash out to mobile money. There's no top-up
   and no sending money to other users.
 
-Recommendation: declare **Mobile payments and digital wallets → Digital wallet** (the closest match to an
+**Decided (client, 12 Dec 2026):** declare **Mobile payments and digital wallets → Digital wallet** (the closest match to an
 earnings balance with cash-out). Leave loans, banking, trading and crypto unticked. If Play then asks for
 a licence, say that payments are processed by the licensed processor and the app only records balances.
 Choosing "My app doesn't provide any financial features" is simpler, but a reviewer who sees cash-out
@@ -164,11 +164,10 @@ could call it a false declaration.
 ## 10. App category and contact details
 
 - App or game: **App**
-- Category: **Lifestyle** (_alternative: Beauty_. Beauty fits the services, Lifestyle fits the marketplace;
-  pick one, you can change it later.)
+- Category: **Lifestyle** (client's choice, 12 Dec 2026)
 - Tags: Beauty, Hair, Booking
-- Email: **[support email]** (shown publicly; use a support address, not a personal one)
-- Phone: **[support phone]** (optional)
+- Email: **support@stylistscenter.com**
+- Phone: **+263 71 149 6937**
 - Website: `https://stylistscenter.com` (optional)
 
 ## 11. Store listing

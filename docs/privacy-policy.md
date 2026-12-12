@@ -19,15 +19,14 @@ How to use this file:
 
 **Stylists Center Privacy Policy**
 
-Last updated: [date]
+Last updated: 12 December 2026
 
 Stylists Center ("we", "us") runs the Stylists Center app, which connects clients with stylists, barbers,
 beauty shops and agents in Zimbabwe. This policy explains what personal information we collect, why, who
 can see it, and the choices you have.
 
-**Who we are.** [Registered company name], [registration number], [postal address], Zimbabwe.
-Contact us about privacy at [privacy email] or [support phone/WhatsApp].
-[If you appoint one: Our data protection officer is [name], reachable at [email].]
+**Who we are.** Stylists Center Incorporation (registration number 74936A0212026), 6 McChlery Avenue,
+Eastlea, Harare, Zimbabwe. Contact us about privacy at info@stylistscenter.com or +263 71 149 6937.
 
 ### 1. What we collect
 
@@ -141,18 +140,18 @@ transfer only what each provider needs.
   we take down your stylist profile, shop details and products.
 - **What we keep after deletion:**
   - Records of bookings, orders, payments, fees, coins and cash-outs, under the label "Deleted user", for
-    as long as tax and financial law requires ([number] years).
+    five years, as tax and financial law requires.
   - Messages you sent stay visible to the person you were chatting with, shown as from "Deleted user".
   - Reviews you wrote stay on the stylist's or shop's profile, shown as by "Deleted user".
   - Reports about conduct, for safety reasons.
-- **Backups** are kept for up to [30] days, then deleted.
-- **Server logs** are kept for up to [30] days.
+- **Backups** are kept for up to 30 days, then deleted.
+- **Server logs** are kept for up to 30 days.
 
 ### 7. Your choices and rights
 
 - **See and correct:** you can view and edit most of your information in the app. To get a copy of the
-  information we hold about you, or to correct something you can't edit, contact us at [privacy email].
-  We'll reply within [30] days.
+  information we hold about you, or to correct something you can't edit, contact us at info@stylistscenter.com.
+  We'll reply within 30 days.
 - **Location:** you can turn off location permission in your phone's settings at any time. You can still
   search by choosing an area by hand.
 - **Notifications:** you can turn them off in your phone's settings.
@@ -183,7 +182,8 @@ in the app before they take effect.
 
 ### 11. Contact
 
-[Company name], [postal address]. Email: [privacy email]. Phone/WhatsApp: [support phone].
+Stylists Center Incorporation, 6 McChlery Avenue, Eastlea, Harare, Zimbabwe. Privacy: info@stylistscenter.com.
+Support: support@stylistscenter.com. Phone/WhatsApp: +263 71 149 6937.
 
 ---
 
