@@ -138,7 +138,7 @@ const config: ExpoConfig = {
     // is not supported when using app.config.js" before the build started.
     // Switching `appVersionSource` to "remote" would let EAS own the number
     // instead, which is the alternative if bumping this by hand ever gets missed.
-    versionCode: 3,
+    versionCode: 4,
     adaptiveIcon: {
       backgroundColor: '#000000',
       foregroundImage: './assets/android-icon-foreground.png',
@@ -189,6 +189,20 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     'expo-updates',
+    // R8 shrinking and obfuscation for release builds. Play flagged the 0.2.1
+    // bundle's DEX optimisation as below its threshold (obfuscation 1%, fix by
+    // Feb 2027). Libraries ship their own keep rules; if a release build
+    // crashes on a missing class, add a -keep rule in extraProguardRules
+    // rather than turning this off.
+    [
+      'expo-build-properties',
+      {
+        android: {
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+        },
+      },
+    ],
     // Crash and error reporting. The native part ships in the next build;
     // on builds without it the JS side still reports JS errors. Source-map
     // upload is off for now (SENTRY_DISABLE_AUTO_UPLOAD in eas.json), so a
