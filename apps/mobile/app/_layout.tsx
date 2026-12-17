@@ -26,6 +26,7 @@ import { useClaimReferral } from '../src/api/hooks/useWallet.js';
 import { useMe } from '../src/api/hooks/useMe.js';
 import { ApiError } from '../src/api/errors.js';
 import { TermsGate } from '../src/components/TermsGate.js';
+import { TesterInvite } from '../src/components/TesterInvite.js';
 
 // expo-router renders a route's exported `ErrorBoundary` when that segment
 // throws. Exported from the root layout so it covers every screen.
@@ -101,6 +102,7 @@ function RootLayout() {
           <ThemeProvider mode={themeMode} onModeChange={setThemeMode}>
             <AuthGatedNavigator fontsReady={fontsReady} />
             <TermsGate />
+            <TesterInvite />
           </ThemeProvider>
         </PersistQueryClientProvider>
       </SafeAreaProvider>
